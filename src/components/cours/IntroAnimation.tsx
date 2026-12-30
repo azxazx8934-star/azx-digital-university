@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotion } from "@/components/Mouvement";
 
 type P = [number, number];
 const PHONE: P = [45, 165];
@@ -32,7 +33,9 @@ function Node({ at, label, children, on }: { at: P; label: string; children: Rea
 
 export function IntroAnimation() {
   const [scene, setScene] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [wanted, setPlaying] = useState(true); // démarre seule
+  const motion = useMotion();
+  const playing = wanted && motion;
   const s = SCENES[scene];
   const last = scene === SCENES.length - 1;
 
@@ -41,7 +44,7 @@ export function IntroAnimation() {
     const t = setTimeout(() => {
       if (scene >= SCENES.length - 1) setPlaying(false);
       else setScene(scene + 1);
-    }, 3600);
+    }, 4400);
     return () => clearTimeout(t);
   }, [playing, scene]);
 
@@ -73,7 +76,7 @@ export function IntroAnimation() {
             <path d="M-11 -12h22v10h-22zM-11 2h22v10h-22zM-6 -7h1M-6 7h1" />
           </Node>
           {Array.from({ length: s.dots }, (_, i) => (
-            <g key={`${scene}-${i}`} className="azx-voyage" style={{ "--x1": `${s.from[0]}px`, "--y1": `${s.from[1]}px`, "--x2": `${s.to[0]}px`, "--y2": `${s.to[1]}px`, animationDelay: `${i * 0.35}s` } as React.CSSProperties}>
+            <g key={`${scene}-${i}`} className="azx-voyage" style={{ "--x1": `${s.from[0]}px`, "--y1": `${s.from[1]}px`, "--x2": `${s.to[0]}px`, "--y2": `${s.to[1]}px`, animationDelay: `${i * 0.25}s` } as React.CSSProperties}>
               <circle r="8" className={s.color} />
               {s.dots > 1 && <text y="3.5" textAnchor="middle" className="fill-white text-[10px] font-bold">{i + 1}</text>}
             </g>
@@ -85,7 +88,7 @@ export function IntroAnimation() {
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button type="button" className="btn-primary min-h-11" onClick={() => { if (last) setScene(0); setPlaying(last ? true : !playing); }}>
-          {playing ? "Pause" : last ? "Revoir" : "Lancer l'animation"}
+          {playing ? "Pause" : last ? "Revoir" : "Lire"}
         </button>
         <button type="button" className="btn-ghost min-h-11" disabled={scene === 0} onClick={() => { setPlaying(false); setScene(scene - 1); }}>Précédent</button>
         <button type="button" className="btn-ghost min-h-11" disabled={last} onClick={() => { setPlaying(false); setScene(scene + 1); }}>Suivant</button>

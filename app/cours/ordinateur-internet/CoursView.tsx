@@ -12,6 +12,8 @@ import { MesureLatence, VitesseCalcul } from "@/components/cours/Mesures";
 import { MiniInternet } from "@/components/cours/MiniInternet";
 import { MiniOrdinateur } from "@/components/cours/MiniOrdinateur";
 import { Professeur } from "@/components/cours/Professeur";
+import { SceneLecon } from "@/components/cours/ScenesLecon";
+import { MotionNotice } from "@/components/Mouvement";
 import { Projet } from "@/components/cours/Projet";
 import { COURSE, DEMOS, LINKS, SECTIONS, STEPS, stepKey } from "@/content/cours/ordinateur-internet";
 import { duration } from "@/lib/cours";
@@ -65,7 +67,7 @@ export function CoursView() {
           {STEPS.map((s) => (
             <li key={s.num}>
               <a href={`#etape-${s.num}`} aria-current={s.num === n ? "step" : undefined}
-                className={`flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm ${s.num === n ? "bg-indigo-600 font-semibold text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"}`}>
+                className={`flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm ${s.num === n ? "bg-indigo-600 font-semibold text-onaccent" : "bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"}`}>
                 <span aria-label={done(s.num) ? "Terminée" : undefined}>{done(s.num) ? "✓" : s.num}</span>{s.short}
               </a>
             </li>
@@ -78,7 +80,7 @@ export function CoursView() {
         <p className="text-sm text-slate-500">Séance {step.day}, environ {duration(step.minutes)}</p>
       </div>
 
-      <div key={n} className="space-y-5">
+      <div key={n} className="azx-etape space-y-5">
         {n === 1 && <Intro />}
         {n === 2 && <Lecon />}
         {n === 3 && (
@@ -131,8 +133,9 @@ function Card({ title, children }: { title?: string; children: React.ReactNode }
 function Intro() {
   return (
     <>
-      <p className="max-w-prose text-lg">{COURSE.intro}</p>
+      <MotionNotice />
       <Card><IntroAnimation /></Card>
+      <p className="max-w-prose text-lg">{COURSE.intro}</p>
       <Card title="Ton programme : deux séances de 3 heures">
         <div className="grid gap-4 sm:grid-cols-2">
           {[1, 2].map((day) => (
@@ -158,6 +161,7 @@ function Lecon() {
           {SECTIONS[i - 1]?.part !== s.part && <p className="pt-2 text-lg font-bold text-indigo-700 dark:text-indigo-300">{s.part}</p>}
           <section className="card">
             <h3 className="text-lg font-semibold">{s.title}</h3>
+            <SceneLecon id={s.id} />
             <div className="max-w-prose"><Markdown text={s.body} /></div>
             <p className="mt-3 rounded-xl bg-indigo-50 p-3 text-sm dark:bg-indigo-500/15"><strong>À retenir.</strong> {s.remember}</p>
           </section>

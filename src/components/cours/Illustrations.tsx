@@ -20,7 +20,7 @@ export function Octet() {
           const on = !!(n & w);
           return (
             <button key={w} type="button" aria-pressed={on} aria-label={`Position ${w}, ${on ? "allumée" : "éteinte"}`} onClick={() => setN(n ^ w)}
-              className={`flex min-h-20 flex-col items-center justify-between rounded-xl border-2 py-2 transition-colors ${on ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-300 bg-slate-100 dark:border-slate-600 dark:bg-slate-800"}`}>
+              className={`flex min-h-20 flex-col items-center justify-between rounded-xl border-2 py-2 transition-colors ${on ? "border-indigo-600 bg-indigo-600 text-onaccent" : "border-slate-300 bg-slate-100 dark:border-slate-600 dark:bg-slate-800"}`}>
               <span className="text-xs">{w}</span>
               <span className="font-mono text-2xl font-bold">{on ? 1 : 0}</span>
             </button>

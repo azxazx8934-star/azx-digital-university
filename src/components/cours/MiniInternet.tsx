@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NET_LINKS, type NetError, type NetResult, type Trip } from "@/lib/labo";
+import { motionOn } from "@/components/Mouvement";
 import { LaboStatus } from "./LaboStatus";
 import { useLabo } from "./useLabo";
 
@@ -59,7 +60,7 @@ export function MiniInternet() {
     const r = labo.send(message || "?", cut, loss, check, Math.floor(Math.random() * 2 ** 32));
     setRes(r);
     if (!r.ok) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!motionOn()) {
       setTime(r.duration);
       return;
     }

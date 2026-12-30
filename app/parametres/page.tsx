@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PageTitle } from "@/components/ui";
 import { applyTheme, useTheme, type ThemePref } from "@/components/Theme";
+import { setMotion, useMotionPref, type MotionPref } from "@/components/Mouvement";
 import { getData, importData, resetAll, useData } from "@/lib/store";
 import { ALL_PAGE_URLS, buildExport, downloadJson } from "@/lib/export";
 
 export default function Parametres() {
   const theme = useTheme();
+  const motion = useMotionPref();
   const d = useData();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState("");
@@ -48,9 +50,9 @@ export default function Parametres() {
       <PageTitle title="Paramètres" />
 
       <div className="grid grid-cols-2 gap-2 md:hidden">
-        <Link href="/cursus" className="btn-ghost">🎓 Cursus 3 ans</Link>
-        <Link href="/ressources" className="btn-ghost">🔗 Ressources</Link>
-        <Link href="/actualites" className="btn-ghost">📰 Actualités</Link>
+        <Link href="/cursus" className="btn-ghost">Cursus 3 ans</Link>
+        <Link href="/ressources" className="btn-ghost">Ressources</Link>
+        <Link href="/actualites" className="btn-ghost">Actualités</Link>
       </div>
 
       <section className="card">
@@ -66,6 +68,16 @@ export default function Parametres() {
             <button key={v} type="button" aria-pressed={theme === v} onClick={() => applyTheme(v)} className={theme === v ? "btn-primary" : "btn-ghost"}>
               {l}
             </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h2 className="font-semibold">Animations</h2>
+        <p className="mt-1 text-sm text-slate-500">« Automatique » suit le réglage de ton appareil.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {([["oui", "Toujours"], ["auto", "Automatique"], ["non", "Jamais"]] as [MotionPref, string][]).map(([v, l]) => (
+            <button key={v} type="button" aria-pressed={motion === v} onClick={() => setMotion(v)} className={motion === v ? "btn-primary" : "btn-ghost"}>{l}</button>
           ))}
         </div>
       </section>

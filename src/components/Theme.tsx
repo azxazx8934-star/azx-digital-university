@@ -1,13 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Icon } from "./Icon";
+import { THEME_KEY as KEY } from "@/lib/init";
 import { useHydrated } from "@/lib/store";
 
 export type ThemePref = "light" | "dark" | "system";
-const KEY = "azx-theme";
 
-/** Script exécuté avant l'affichage pour éviter un flash de mauvais thème. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${KEY}')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 const listeners = new Set<() => void>();
 
@@ -51,7 +50,7 @@ export function ThemeToggle() {
       title={`Thème : ${pref === "system" ? "auto" : pref === "dark" ? "sombre" : "clair"}`}
       onClick={() => applyTheme(isDark ? "light" : "dark")}
     >
-      <span aria-hidden>{isDark ? "☀️" : "🌙"}</span>
+      <Icon name={isDark ? "soleil" : "lune"} />
     </button>
   );
 }

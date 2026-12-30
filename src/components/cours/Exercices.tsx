@@ -49,7 +49,7 @@ function Exercise({ ex, solved }: { ex: CourseExercise; solved: boolean }) {
         {ex.kind === "ordre" && <Ordre ex={ex} answer={answer} />}
       </div>
       {feedback && (
-        <p role="status" className={`mt-3 rounded-xl p-3 text-sm ${feedback.ok ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200" : "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"}`}>
+        <p key={`${tries}-${feedback.ok}`} role="status" className={`${feedback.ok ? "azx-juste" : "azx-faux"} mt-3 rounded-xl p-3 text-sm ${feedback.ok ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200" : "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"}`}>
           <strong>{feedback.ok ? "Juste. " : "Pas encore. "}</strong>{feedback.text}
         </p>
       )}

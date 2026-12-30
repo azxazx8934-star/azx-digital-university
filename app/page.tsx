@@ -8,6 +8,8 @@ import { CHANGELOG } from "@/content/changelog";
 import { ProgressBar, StateBadge, VerifyBadge } from "@/components/ui";
 import { COURSE } from "@/content/cours/ordinateur-internet";
 import { courseProgress } from "@/lib/cours";
+import { MotionNotice } from "@/components/Mouvement";
+import { SceneAccueil } from "@/components/SceneAccueil";
 import { NewsPreview } from "@/components/NewsPreview";
 
 export default function Dashboard() {
@@ -22,10 +24,11 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm text-slate-500">AZX DIGITAL UNIVERSITY</p>
-        <h1 className="text-2xl font-bold md:text-3xl">Apprendre. Construire. Maîtriser.</h1>
+      <div className="grid items-center gap-2 md:grid-cols-[1fr_1.3fr]">
+        <h1 className="text-3xl font-bold text-balance md:text-4xl">Apprendre. Construire. Maîtriser.</h1>
+        <SceneAccueil />
       </div>
+      <MotionNotice />
 
       {unseen.length > 0 && (
         <div className="card border-indigo-200 bg-indigo-50 dark:border-indigo-500/30 dark:bg-indigo-500/10">

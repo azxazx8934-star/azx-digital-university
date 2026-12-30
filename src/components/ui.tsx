@@ -4,7 +4,7 @@ import { STATE_LABEL } from "@/lib/store";
 export function ProgressBar({ value, className = "" }: { value: number; className?: string }) {
   return (
     <div className={`h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 ${className}`} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-      <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 transition-all" style={{ width: `${value}%` }} />
+      <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${value}%` }} />
     </div>
   );
 }

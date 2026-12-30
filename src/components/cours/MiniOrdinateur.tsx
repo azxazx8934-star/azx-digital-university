@@ -118,7 +118,7 @@ export function MiniOrdinateur() {
             {!state && !error && <p className="text-slate-500">Appuie sur « Pas à pas » pour exécuter la première instruction.</p>}
           </div>
           {result && (
-            <p role="status" className={`rounded-xl p-3 text-sm ${result === "ok" ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200" : "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"}`}>
+            <p role="status" className={`${result === "ok" ? "azx-juste" : "azx-faux"} rounded-xl p-3 text-sm ${result === "ok" ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200" : "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"}`}>
               {result === "ok" ? `Défi réussi. ${challenge!.success}` : result}
             </p>
           )}
