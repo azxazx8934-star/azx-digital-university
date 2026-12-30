@@ -62,3 +62,32 @@
 .lecon-auto { display: block; width: 1.75rem; height: .3rem; border-radius: 9px; background: var(--astre); animation: lecon-auto linear infinite; }
 @keyframes lecon-auto { from { transform: translateX(-2rem); } to { transform: translateX(100cqw); } }
 [data-motion="off"] .lecon-route { offset-distance: 40%; } [data-motion="off"] .lecon-auto { margin-left: 40%; }
+
+/* La girafe */
+.girafe { display: block; overflow: visible; --gt: #14204f; }
+.girafe :is(.gi-peau, .gi-museau, .gi-chemise, .gi-col, .gi-livre, .gi-sabot, .gi-etoile, .gi-bouche, .trait) { stroke: var(--gt); stroke-width: 3.5; stroke-linejoin: round; }
+.gi-peau { fill: #f3b94f; } .gi-tache { fill: #9a5326; } .gi-rose { fill: #f1a07f; } .gi-museau { fill: #ffe6bd; } .gi-encre { fill: var(--gt); }
+.gi-chemise { fill: #3f74d1; } .gi-col { fill: #fff; } .gi-livre { fill: #fffdf4; } .gi-sabot { fill: #9a5326; } .gi-etoile { fill: #f0b429; } .gi-bouche { fill: #c02a22; stroke-width: 3 !important; }
+.gi-ligne, .gi-corne, .gi-criniere, .gi-sangle, .gi-texte, .gi-manche, .gi-manche-bord { fill: none; stroke: var(--gt); stroke-width: 3.5; stroke-linecap: round; }
+.gi-corne { stroke-width: 7; } .gi-criniere { stroke: #9a5326; stroke-width: 6; } .gi-sangle { stroke: #c02a22; stroke-width: 9; } .gi-texte { stroke: #8fa6da; stroke-width: 2.5; }
+.gi-manche { stroke: #3f74d1; stroke-width: 19; } .gi-manche-bord { stroke-width: 26; }
+.dark .girafe { --gt: #0a1130; }
+.gi-tete { transform-origin: 100px 190px; animation: gi-tete 4s ease-in-out infinite alternate; }
+.gi-yeux { transform-origin: 100px 66px; animation: gi-yeux 4.2s infinite; }
+.gi-oreille { animation: gi-oreille 5s ease-in-out infinite; } .gi-oreille.g { transform-origin: 68px 60px; } .gi-oreille.d { transform-origin: 132px 60px; animation-delay: -2s; }
+.gi-salue { transform-origin: 148px 200px; animation: gi-salue 3.6s ease-in-out infinite; }
+.gi-feuille { transform-origin: 100px 200px; animation: gi-feuille 5s ease-in-out infinite; }
+.girafe.fete { animation: gi-saute .9s ease-in-out infinite alternate; } .gi-etoile { transform-origin: 172px 130px; animation: gi-etoile 1.8s ease-in-out infinite alternate; }
+.gi-confetti { animation: gi-confetti 2.7s linear infinite; transform-box: fill-box; transform-origin: center; } .gi-confetti.a { fill: #c02a22; } .gi-confetti.b { fill: #2f63c4; } .gi-confetti.c { fill: #f0b429; }
+@keyframes gi-tete { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes gi-yeux { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+@keyframes gi-oreille { 0%, 82%, 94%, 100% { transform: none; } 88% { transform: rotate(-14deg); } }
+@keyframes gi-salue { 0%, 55%, 100% { transform: none; } 10%, 30%, 48% { transform: rotate(20deg); } 20%, 40% { transform: rotate(-8deg); } }
+@keyframes gi-feuille { 0%, 45% { transform: none; opacity: 1; } 62% { transform: scaleX(0); } 80%, 92% { transform: scaleX(-1); opacity: 1; } 93% { transform: scaleX(-1); opacity: 0; } 94% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+@keyframes gi-saute { to { transform: translateY(-9px); } }
+@keyframes gi-etoile { from { transform: rotate(-12deg) scale(.95); } to { transform: rotate(14deg) scale(1.1); } }
+@keyframes gi-confetti { from { transform: translateY(-26px) rotate(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(70px) rotate(300deg); opacity: 0; } }
+
+/* Barres de la semaine */
+.azx-barre { transform-origin: bottom; animation: azx-pousse .8s cubic-bezier(.2, .8, .3, 1) .4s backwards; }
+@keyframes azx-pousse { from { transform: scaleY(0); } }

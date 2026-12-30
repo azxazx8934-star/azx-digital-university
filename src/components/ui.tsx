@@ -1,3 +1,4 @@
+import { Girafe, type Pose } from "./Girafe";
 import type { LessonState } from "@/lib/store";
 import { STATE_LABEL } from "@/lib/store";
 
@@ -29,11 +30,12 @@ export function VerifyBadge({ source }: { source: "pdf" | "a-verifier" }) {
   );
 }
 
-export function PageTitle({ title, sub }: { title: string; sub?: string }) {
+export function PageTitle({ title, sub, pose }: { title: string; sub?: string; pose?: Pose }) {
   return (
-    <div className="mb-6">
-      <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
-      {sub && <p className="mt-1 text-slate-500 dark:text-slate-400">{sub}</p>}
+    <div className="mb-6 flex items-end justify-between gap-3">
+      <div><h1 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
+      {sub && <p className="mt-1 text-slate-500 dark:text-slate-400">{sub}</p>}</div>
+      {pose && <Girafe pose={pose} className="w-24 shrink-0 md:w-32" />}
     </div>
   );
 }

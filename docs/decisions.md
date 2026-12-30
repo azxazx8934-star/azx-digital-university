@@ -14,3 +14,5 @@
 | 2026-12-30 | WebAssembly sans dépendance, fichier compilé versionné | 60 Ko, pas de Rust à installer sur Vercel | — |
 | 2026-12-30 | Professeur IA par copier-coller vers Claude | Aucune clé ni dépense ; rien n'est envoyé sans Azx | Intégration directe si Azx choisit un budget |
 | 2026-12-30 | Cursus : 8 départements (25/20/15/12/10/7/7/4 %) | Plan d'Azx du 30/12/2026, remplace les 6 départements | Durée de chaque module |
+| 2026-12-30 | Apparence « Cahier d'écolier », girafe dessinée en SVG | Choix d'Azx ; inspiré de deux images de référence, sans reprendre leurs logos ni leurs personnages | Avis d'Azx sur l'aperçu |
+| 2026-12-30 | Animations en CSS/SVG, sans bibliothèque ni vidéo | Léger, marche hors ligne | Fluidité sur un vrai téléphone |

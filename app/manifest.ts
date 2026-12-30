@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "L'école numérique personnelle d'Azx : cursus 3 ans et formation intensive 3 mois.",
     start_url: "/",
     display: "standalone",
-    background_color: "#020617",
-    theme_color: "#4f46e5",
+    background_color: "#fdfdfb",
+    theme_color: "#1f3f86",
     lang: "fr",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

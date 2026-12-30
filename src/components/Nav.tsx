@@ -90,7 +90,7 @@ export function BottomNav() {
             active(path, it.href) ? "font-semibold text-indigo-600 dark:text-indigo-400" : "text-slate-500"
           }`}
         >
-          <Icon name={it.icon} className="h-6 w-6" />
+          <span><Icon name={it.icon} className="h-6 w-6" /></span>
           {it.short ?? it.label}
         </Link>
       ))}

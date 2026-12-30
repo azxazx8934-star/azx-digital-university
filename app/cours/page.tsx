@@ -11,7 +11,7 @@ export default function Cours() {
   const p = courseProgress(useData());
   return (
     <div className="space-y-6">
-      <PageTitle title="Cours interactifs" sub="Chaque cours suit neuf étapes, de l'animation d'introduction au projet concret." />
+      <PageTitle title="Cours interactifs" sub="Chaque cours suit neuf étapes, de l'animation d'introduction au projet concret." pose="lit" />
       <section className="card">
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">Cours pilote <VerifyBadge source={COURSE.source} /></div>
         <h2 className="mt-1 text-xl font-bold">{COURSE.title}</h2>

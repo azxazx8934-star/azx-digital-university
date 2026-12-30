@@ -4,6 +4,13 @@
  */
 export const CHANGELOG = [
   {
+    id: "2026-12-30-cahier",
+    date: "2026-12-30",
+    title: "Ton application devient un cahier d'écolier",
+    text: "Nouvelles couleurs, accueil réorganisé, girafe qui t'accompagne, tampons à gagner et animations sur toutes les pages.",
+    href: "/",
+  },
+  {
     id: "2026-12-30-cours-pilote",
     date: "2026-12-30",
     title: "Cours pilote : comment fonctionnent un ordinateur et Internet",

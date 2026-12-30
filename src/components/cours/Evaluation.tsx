@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Girafe } from "@/components/Girafe";
 import { COURSE_QUIZ, PASS, QUIZ, SKILLS } from "@/content/cours/ordinateur-internet";
 import type { Skill } from "@/content/cours/types";
 import { addQuizAttempt, useData } from "@/lib/store";
@@ -35,6 +36,7 @@ export function Evaluation({ goTo }: { goTo: (step: number) => void }) {
       )}
       {done && (
         <section className="card" role="status">
+          <Girafe pose={score >= PASS ? "fete" : "lit"} className="float-right mt-2 ml-3 w-28 md:w-36" />
           <p className="text-4xl font-bold">{score} <span className="text-xl font-normal text-slate-500">sur {QUIZ.length}</span></p>
           <p className="mt-1">{score === QUIZ.length ? "Sans faute. Tu peux passer au projet." : score >= PASS ? "Cours validé. Corrige quand même les points ci-dessous." : `Pas encore validé : il manque ${PASS - score} bonne${PASS - score > 1 ? "s" : ""} réponse${PASS - score > 1 ? "s" : ""}. C'est une étape normale.`}</p>
           <div className="mt-4 space-y-2">

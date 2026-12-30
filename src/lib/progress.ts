@@ -1,5 +1,6 @@
 import { LESSONS, WEEKS } from "@/content/formation";
 import { quizId, lessonId } from "@/content/types";
+export { bestStreak, weekActivity } from "./week";
 import type { AppData, LessonState } from "./store";
 import { STATE_RANK } from "./store";
 

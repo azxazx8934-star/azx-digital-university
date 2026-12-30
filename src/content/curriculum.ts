@@ -15,14 +15,14 @@ export interface Department {
 }
 
 export const DEPARTMENTS: Department[] = [
-  { id: "dev", num: "01", name: "Génie logiciel et programmation", share: 25, content: "Algorithmes, Web, mobile, bases de données, cloud.", color: "bg-violet-500" },
-  { id: "ia", num: "02", name: "Intelligence artificielle et Machine Learning", share: 20, content: "Réseaux de neurones, agents, modèles de langage.", color: "bg-amber-500" },
-  { id: "mat", num: "03", name: "Mathématiques et logique", share: 15, content: "Logique, algèbre linéaire, probabilités, statistiques.", color: "bg-sky-500" },
-  { id: "ent", num: "04", name: "Entrepreneuriat et stratégie", share: 12, content: "Clients, produits numériques, SaaS, management.", color: "bg-teal-500" },
-  { id: "aut", num: "05", name: "Automatisation et systèmes", share: 10, content: "Ordinateurs, réseaux, automatisation avec l'IA.", color: "bg-emerald-500" },
-  { id: "sec", num: "06", name: "Cybersécurité défensive", share: 7, content: "Mots de passe, arnaques, sauvegardes, protection.", color: "bg-rose-500" },
-  { id: "ang", num: "07", name: "Anglais professionnel", share: 7, content: "Lire la documentation, écrire et parler à un client.", color: "bg-indigo-500" },
-  { id: "phi", num: "08", name: "Philosophie et pensée critique", share: 4, content: "Raisonner, vérifier, argumenter.", color: "bg-fuchsia-500" },
+  { id: "dev", num: "01", name: "Génie logiciel et programmation", share: 25, content: "Algorithmes, Web, mobile, bases de données, cloud.", color: "bg-blue-700" },
+  { id: "ia", num: "02", name: "Intelligence artificielle et Machine Learning", share: 20, content: "Réseaux de neurones, agents, modèles de langage.", color: "bg-amber-700" },
+  { id: "mat", num: "03", name: "Mathématiques et logique", share: 15, content: "Logique, algèbre linéaire, probabilités, statistiques.", color: "bg-sky-700" },
+  { id: "ent", num: "04", name: "Entrepreneuriat et stratégie", share: 12, content: "Clients, produits numériques, SaaS, management.", color: "bg-teal-700" },
+  { id: "aut", num: "05", name: "Automatisation et systèmes", share: 10, content: "Ordinateurs, réseaux, automatisation avec l'IA.", color: "bg-green-700" },
+  { id: "sec", num: "06", name: "Cybersécurité défensive", share: 7, content: "Mots de passe, arnaques, sauvegardes, protection.", color: "bg-red-700" },
+  { id: "ang", num: "07", name: "Anglais professionnel", share: 7, content: "Lire la documentation, écrire et parler à un client.", color: "bg-orange-700" },
+  { id: "phi", num: "08", name: "Philosophie et pensée critique", share: 4, content: "Raisonner, vérifier, argumenter.", color: "bg-stone-600" },
 ];
 
 export interface CurriculumModule {

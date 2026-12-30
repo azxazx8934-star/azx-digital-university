@@ -1,60 +1,44 @@
-/* Trois propositions d'apparence. Tailwind lit ces variables : changer data-look change toute l'application. */
-
-[data-look="tableau"] {
-  --font-sans: var(--f-lisible), system-ui, sans-serif; --titre: var(--f-craie), cursive;
-  --color-white: #fffdf4; --color-onaccent: #24382e;
-  --color-slate-50: #f4f1e4; --color-slate-100: #f4f1e4; --color-slate-200: #e2e4d5; --color-slate-300: #cbd6ca; --color-slate-400: #b5c8bb; --color-slate-500: #b5c8bb;
-  --color-slate-600: #5f8a75; --color-slate-700: #4a7460; --color-slate-800: #3a614f; --color-slate-900: #2b4c3e; --color-slate-950: #213d31;
-  --color-indigo-200: #f8e08a; --color-indigo-300: #f8dc78; --color-indigo-400: #f8dc78; --color-indigo-500: #f3cf55; --color-indigo-600: #f3cf55; --color-indigo-700: #f3cf55;
-  --color-cyan-500: #8fd0e0; --color-cyan-600: #2c7d92;
-  --astre: #f3cf55; --nuage: #fffdf4; --terre: #4a7460; --mer: #2c6a78; --trait: #fffdf4; --aller: #f3cf55; --retour: #f2a38c;
-}
-[data-look="tableau"] body { background: radial-gradient(60rem 30rem at 20% 10%, #ffffff0d, transparent 70%), radial-gradient(50rem 26rem at 90% 70%, #ffffff0a, transparent 70%), #213d31; }
-[data-look="tableau"] :is(header.azx-haut, nav.azx-bas, aside) { background: #7b4d2c; border-color: #5e3920; color: #fff6e6; }
-[data-look="tableau"] :is(nav.azx-bas, aside) a { color: #f6e3c8; }
-[data-look="tableau"] :is(nav.azx-bas, aside) a[aria-current] { color: #ffe28a; background: #5e3920; }
-[data-look="tableau"] .card { border: 1.5px dashed #b5c8bb80; background: #2b4c3e; box-shadow: none; }
-
-[data-look="cahier"] {
+/* Apparence « Cahier d'écolier », choisie par Azx le 30/12/2026. Tailwind lit ces variables : elles recolorent toute l'application.
+   Les noms restent ceux de Tailwind : « indigo » est ici le stylo rouge, « slate » l'encre bleue. */
+:root {
   --font-sans: var(--f-cahier), system-ui, sans-serif; --titre: var(--f-plume), cursive;
   --color-slate-50: #fdfdfb; --color-slate-100: #eef2fa; --color-slate-200: #d3dcf0; --color-slate-300: #aebde0; --color-slate-400: #6a78a6; --color-slate-500: #525f8c;
   --color-slate-600: #3d4a78; --color-slate-700: #2a376b; --color-slate-800: #1d2a5e; --color-slate-900: #14204f; --color-slate-950: #0e183f;
-  --color-indigo-50: #fdf0ef; --color-indigo-100: #fbe0de; --color-indigo-200: #f3b9b5; --color-indigo-400: #d4473f; --color-indigo-500: #c9352d; --color-indigo-600: #c02a22; --color-indigo-700: #a5211a;
+  --color-indigo-50: #fdf0ef; --color-indigo-100: #fbe0de; --color-indigo-200: #f3b9b5; --color-indigo-300: #f5a29c; --color-indigo-400: #f28d86; --color-indigo-500: #c9352d; --color-indigo-600: #c02a22; --color-indigo-700: #a5211a;
   --color-cyan-500: #2f63c4; --color-cyan-600: #2454ad;
   --astre: #f0b429; --nuage: #dbe4f6; --terre: #8fb573; --mer: #7fa7dc; --trait: #14204f; --aller: #c02a22; --retour: #14204f;
+  --menu: #1f3f86; --papier: #fdfdfb; --l1: #cdbfe4; --l2: #dccff0; --l3: #e4ecf8; --marge: #e58f8a;
 }
-[data-look="cahier"] body {
-  background-color: #fdfdfb;
-  background-image: linear-gradient(#b9a6d8 1px, transparent 1px), linear-gradient(90deg, #cfc2e6 1px, transparent 1px), linear-gradient(#dfe8f6 1px, transparent 1px);
+/* Cahier de nuit : la même page, encre claire sur papier bleu nuit. */
+.dark {
+  --color-slate-400: #a9b7de; --color-slate-500: #a9b7de;
+  --nuage: #dbe4f6; --terre: #5d8a55; --mer: #31569c; --trait: #dbe4f6; --aller: #f28d86; --retour: #f0b429;
+  --menu: #16295f; --papier: #0e183f; --l1: #2b3768; --l2: #253060; --l3: #16214d; --marge: #7c3a4a;
+}
+body {
+  background-color: var(--papier);
+  background-image: linear-gradient(var(--l1) 1px, transparent 1px), linear-gradient(90deg, var(--l2) 1px, transparent 1px), linear-gradient(var(--l3) 1px, transparent 1px);
   background-size: 32px 32px, 32px 32px, 32px 8px;
 }
-[data-look="cahier"] main { position: relative; }
-[data-look="cahier"] .card { border: 0; border-left: 3px solid #e0736c; border-radius: 3px 12px 12px 3px; box-shadow: 0 1px 0 #14204f14, 0 6px 16px -10px #14204f55; }
-[data-look="cahier"] :is(header.azx-haut, nav.azx-bas, aside) { background: #1f3f86; border-color: #1f3f86; color: #fff; }
-[data-look="cahier"] :is(nav.azx-bas, aside) a { color: #dce6fb; }
-[data-look="cahier"] :is(nav.azx-bas, aside) a[aria-current] { color: #fff; background: #ffffff26; }
+.card { border: 1px solid var(--color-slate-200); border-radius: 18px; box-shadow: 0 2px 0 var(--color-slate-200); }
+.dark .card { border-color: var(--color-slate-700); box-shadow: 0 2px 0 var(--color-slate-800); }
+:is(header.azx-haut, nav.azx-bas, aside) { background: var(--menu); border-color: var(--menu); color: #fff; }
+:is(nav.azx-bas, aside) a { color: #dce6fb; }
+aside a:hover { background: #ffffff14; }
+:is(nav.azx-bas, aside) a[aria-current] { color: #fff; background: transparent; }
+aside a[aria-current] { background: #ffffff26; }
+.azx-bas a > span { display: grid; place-items: center; width: 3.5rem; height: 1.9rem; border-radius: 99px; }
+.azx-bas a[aria-current] > span { background: #fff; color: var(--color-indigo-600); }
+:is(header.azx-haut, aside) .btn-ghost { border-color: #ffffff55; background: transparent; }
+aside a .text-slate-500 { color: inherit; opacity: .85; }
+.azx-logo { background: #fff; color: #14204f; }
 
-[data-look="affiche"] {
-  --font-sans: var(--f-affiche), system-ui, sans-serif; --titre: var(--f-affiche), sans-serif;
-  --color-slate-50: #fff6d8; --color-slate-100: #fff1c2; --color-slate-200: #f1dfa3; --color-slate-300: #cdb871; --color-slate-400: #6b5a24; --color-slate-500: #5a4a17;
-  --color-slate-600: #43370f; --color-slate-700: #332a0c; --color-slate-800: #231d09; --color-slate-900: #161616; --color-slate-950: #0d0d0d;
-  --color-indigo-50: #e5f2ec; --color-indigo-100: #cfe7dc; --color-indigo-200: #9fd0ba; --color-indigo-400: #0f6b4c; --color-indigo-500: #0d6447; --color-indigo-600: #0b5a40; --color-indigo-700: #094a35;
-  --color-cyan-500: #e2571e; --color-cyan-600: #c74510;
-  --astre: #e2571e; --nuage: #fff6d8; --terre: #0b5a40; --mer: #2a86a8; --trait: #161616; --aller: #e2571e; --retour: #161616;
-}
-[data-look="affiche"] body { background: #ffc629; }
-[data-look="affiche"] .card { border: 0; border-radius: 6px; box-shadow: none; }
-[data-look="affiche"] :is(header.azx-haut, nav.azx-bas, aside) { background: #161616; border-color: #161616; color: #fff; }
-[data-look="affiche"] :is(nav.azx-bas, aside) a { color: #e9e2cf; }
-[data-look="affiche"] :is(nav.azx-bas, aside) a[aria-current] { color: #ffc629; background: #2b2b2b; }
-[data-look="affiche"] :is(h1, h2, h3) { font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; }
+:is(h1, h2, h3) { font-family: var(--titre); font-weight: 400; line-height: 1.7; letter-spacing: 0; }
+h1 { font-size: 1.5rem; } :is(h2, h3) { font-size: 1.05rem; }
+.uppercase { text-transform: none; letter-spacing: 0; font-size: .875rem; }
 
-[data-look] :is(h1, h2, h3) { font-family: var(--titre); }
-[data-look="cahier"] :is(h1, h2, h3) { line-height: 1.7; font-weight: 400; }
-[data-look="cahier"] h1 { font-size: 1.5rem; } [data-look="cahier"] :is(h2, h3) { font-size: 1.05rem; }
-[data-look="tableau"] :is(h1, h2, h3) { font-weight: 700; letter-spacing: 0; line-height: 1.2; }
-[data-look="tableau"] h1 { font-size: 2.1rem; } [data-look="tableau"] :is(h2, h3) { font-size: 1.45rem; }
-[data-look] :is(header.azx-haut, aside) .btn-ghost { border-color: #ffffff55; background: transparent; }
-[data-look] aside a .text-slate-500 { color: inherit; opacity: .8; }
-[data-look] .azx-logo { background: #fff; color: #161616; }
-[data-look] .uppercase { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+/* Tampons du maître : encre pleine quand c'est gagné, pointillés sinon. */
+.tampon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 2.5px dashed var(--color-slate-300); }
+.tampon:not(.gagne) { color: var(--color-slate-400); }
+.tampon.gagne { border: 3px solid currentColor; outline: 1.5px solid currentColor; outline-offset: -8px; animation: azx-tampon .5s cubic-bezier(.3, 1.4, .5, 1) .5s backwards; }
+@keyframes azx-tampon { from { opacity: 0; transform: scale(2.1) rotate(14deg); } }

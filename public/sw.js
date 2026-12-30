@@ -16,9 +16,15 @@ async function savePage(url) {
   const isHtml = (res.headers.get("Content-Type") || "").includes("text/html");
   await pages.put(url, res.clone());
   if (!isHtml) return;
-  const files = new Set((await res.text()).match(/\/_next\/static\/[^"'\\\s)]+\.(?:js|css)/g) || []);
+  const files = new Set((await res.text()).match(/\/_next\/static\/[^"'\\\s)]+\.(?:js|css|woff2)/g) || []);
   const cache = await caches.open(STATIC);
   await Promise.all([...files].map(async (f) => (await cache.match(f)) || cache.add(f).catch(() => {})));
+  // Les polices sont nommées dans les styles : sans elles, l'écriture change hors ligne.
+  for (const css of [...files].filter((f) => f.endsWith(".css"))) {
+    const text = await (await cache.match(css))?.text();
+    const fonts = new Set((text || "").match(/[^("'/]+\.woff2/g) || []);
+    await Promise.all([...fonts].map(async (n) => (await cache.match(`/_next/static/media/${n}`)) || cache.add(`/_next/static/media/${n}`).catch(() => {})));
+  }
 }
 
 self.addEventListener("install", (event) => {

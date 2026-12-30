@@ -40,7 +40,7 @@ export default function Carnet() {
 
   return (
     <div className="space-y-6">
-      <PageTitle title="AZX — Carnet de progression" sub="Pour chaque séance : la date, ce que tu as compris, ce qui reste difficile et le résultat de ton exercice." />
+      <PageTitle title="Carnet de progression" sub="Pour chaque séance : la date, ce que tu as compris, ce qui reste difficile et le résultat de ton exercice." pose="lit" />
 
       <form onSubmit={submit} className="card space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">

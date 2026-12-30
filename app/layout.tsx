@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Andika, Archivo, Atkinson_Hyperlegible, Kalam, Playwrite_FR_Moderne } from "next/font/google";
+import { Andika, Playwrite_FR_Moderne } from "next/font/google";
 import "./globals.css";
 import { BottomNav, MobileHeader, Sidebar } from "@/components/Nav";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { INIT_SCRIPT } from "@/lib/init";
 
-const f1 = Kalam({ weight: "700", subsets: ["latin"], variable: "--f-craie" });
-const f2 = Atkinson_Hyperlegible({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-lisible" });
-const f3 = Playwrite_FR_Moderne({ variable: "--f-plume" });
-const f4 = Andika({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-cahier" });
-const f5 = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-affiche" });
+const plume = Playwrite_FR_Moderne({ variable: "--f-plume" });
+const texte = Andika({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-cahier" });
 
 export const metadata: Metadata = {
   title: { default: "AZX DIGITAL UNIVERSITY", template: "%s · AZX University" },
@@ -20,17 +17,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
-  ],
+  themeColor: "#1f3f86",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={[f1, f2, f3, f4, f5].map((f) => f.variable).join(" ")} suppressHydrationWarning>
+    <html lang="fr" className={`${plume.variable} ${texte.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INIT_SCRIPT }} />
       </head>

@@ -15,6 +15,7 @@
 - [x] Professeur IA sans clé : la demande est préparée, Azx la colle dans son compte Claude
 - [x] Cursus aligné sur les 8 départements et les années Construire, Maîtriser, Innover
 - [x] Hors ligne : les pages enregistrées gardent aussi leurs scripts (cache `azx-v2`)
+- [x] Apparence « Cahier d'écolier » claire et sombre, girafe, tampons, semaine d'activité, animations sur toutes les pages
 
 ## Ensuite (par ordre proposé)
 1. Avis d'Azx sur le cours pilote, corrections, puis autres cours sur ce modèle
