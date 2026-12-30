@@ -7,6 +7,7 @@ import { OnlineBadge } from "./OnlineBadge";
 
 const ITEMS = [
   { href: "/", label: "Accueil", icon: "🏠" },
+  { href: "/cours", label: "Cours interactifs", short: "Cours", icon: "🧪" },
   { href: "/formation", label: "Formation 3 mois", short: "Formation", icon: "📘" },
   { href: "/cursus", label: "Cursus 3 ans", short: "Cursus", icon: "🎓" },
   { href: "/carnet", label: "Carnet", icon: "📓" },
@@ -15,7 +16,7 @@ const ITEMS = [
   { href: "/parametres", label: "Paramètres", icon: "⚙️" },
 ];
 
-const MOBILE = ["/", "/formation", "/cursus", "/carnet", "/parametres"];
+const MOBILE = ["/", "/cours", "/formation", "/carnet", "/parametres"];
 
 function active(path: string, href: string) {
   return href === "/" ? path === "/" : path.startsWith(href);

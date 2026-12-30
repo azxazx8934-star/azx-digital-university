@@ -10,7 +10,8 @@
 - **Formation intensive 3 mois** : 12 semaines × 6 séances, cours, exercices avec corrections, notes par séance, quiz de 10 questions par semaine, projets de fin de mois avec livrables à cocher.
   - Semaine 1 : texte du cours complet du PDF.
   - Semaines 2 à 12 : rédigées par Claude à partir du programme du PDF, **marquées « À vérifier »**.
-- **Cursus 3 ans** : 6 départements, 3 années, modules et projets (Plan fondateur V1).
+- **Cours interactifs** : cours pilote en 9 étapes, avec laboratoire en Rust/WebAssembly.
+- **Cursus 3 ans** : 8 départements, années Construire, Maîtriser et Innover.
 - **Carnet de progression** : une entrée par séance (compris / difficile / résultat) + toutes les notes.
 - **Ressources** : bibliothèque de liens du PDF.
 - **Actualités** : nouveaux cours de l'école + actualités tech (flux RSS, mis à jour toutes les heures).

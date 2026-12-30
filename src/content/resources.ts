@@ -1,5 +1,11 @@
 /** Bibliothèque de ressources (PDF Formation 3 mois p. 26 et Plan fondateur p. 6). Liens à revérifier périodiquement. */
+import { LINKS } from "./cours/ordinateur-internet";
+
 export const RESOURCES = [
+  {
+    group: "Cours « ordinateur et Internet » (pages ouvertes le 30/12/2026)",
+    items: LINKS.map((l) => ({ title: `${l.title} (${l.from})`, url: l.url, lang: l.lang as string })),
+  },
   {
     group: "Informatique générale et bases",
     items: [

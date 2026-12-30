@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "build:wasm": "cargo build --release --target wasm32-unknown-unknown --manifest-path rust/labo/Cargo.toml && cp rust/labo/target/wasm32-unknown-unknown/release/azx_labo.wasm public/wasm/azx_labo.wasm",
+    "test:rust": "cargo test --manifest-path rust/labo/Cargo.toml"
   },
   "dependencies": {
     "next": "^16.5.3",

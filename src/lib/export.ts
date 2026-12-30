@@ -1,6 +1,7 @@
 import { LESSONS, WEEKS, getLesson } from "@/content/formation";
 import { lessonId, quizId } from "@/content/types";
 import type { AppData } from "./store";
+import { COURSE, COURSE_QUIZ, CHALLENGES, EXERCISES, PROJECT, QUIZ, STEPS, challengeKey, exerciseKey, fieldKey, stepKey } from "@/content/cours/ordinateur-internet";
 import { counts, streak, todayLesson } from "./progress";
 
 /**
@@ -47,6 +48,20 @@ export function buildExport(d: AppData) {
       entrees_carnet: d.journal.length,
       evenements: d.events.length,
     },
+    cours_interactifs: [
+      {
+        titre: COURSE.title,
+        etapes_terminees: STEPS.filter((s) => d.selfChecks[stepKey(s.num)]).map((s) => s.title),
+        exercices_reussis: EXERCISES.filter((e) => d.selfChecks[exerciseKey(e.id)]).map((e) => e.title),
+        defis_reussis: CHALLENGES.filter((c) => d.selfChecks[challengeKey(c.id)]).map((c) => c.title),
+        evaluations: (d.quizzes[COURSE_QUIZ] ?? []).map((a) => ({
+          date: a.at,
+          score: `${a.score}/${a.total}`,
+          questions_ratees: a.wrong.map((id) => QUIZ.find((q) => q.id === id)?.q ?? id),
+        })),
+        projet: Object.fromEntries(PROJECT.fields.map((f) => [f.label, d.notes[fieldKey(f.id)]?.text || undefined])),
+      },
+    ],
     semaines: weeks,
     carnet: d.journal,
     livrables: d.deliverables,
@@ -66,6 +81,9 @@ export function downloadJson(obj: unknown, filename: string) {
 
 export const ALL_PAGE_URLS = [
   "/",
+  "/cours",
+  COURSE.href,
+  "/wasm/azx_labo.wasm",
   "/formation",
   "/cursus",
   "/carnet",

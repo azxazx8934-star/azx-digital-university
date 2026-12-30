@@ -13,6 +13,8 @@ Ce dépôt est l'appli personnelle d'Azx (débutant, francophone, Niger). Le pro
 
 ## Où mettre quoi
 - `src/content/` : contenu (cursus, semaines, ressources, sources d'actualités, nouveautés).
+- `src/content/cours/` : cours interactifs en 9 étapes ; `src/components/cours/` : leurs activités.
+- `rust/labo/` : simulations du laboratoire. Après un changement : `npm run test:rust && npm run build:wasm`.
 - `src/lib/` : logique (stockage local, progression, export, RSS).
 - `src/components/` : composants visuels.
 - `app/` : écrans et routes (`app/api/news` = actualités côté serveur).

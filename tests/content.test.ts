@@ -41,10 +41,11 @@ test("la semaine 1 vient du PDF, les autres sont marquées à vérifier", () => 
   WEEKS.slice(1).forEach((w) => assert.equal(w.source, "a-verifier"));
 });
 
-test("cursus : 3 années, 6 départements, modules rattachés", () => {
+test("cursus : 3 années, 8 départements à 100 %, modules rattachés", () => {
   assert.equal(YEARS.length, 3);
-  assert.equal(DEPARTMENTS.length, 6);
+  assert.equal(DEPARTMENTS.length, 8);
+  assert.equal(DEPARTMENTS.reduce((a, d) => a + d.share, 0), 100);
   const ids = new Set(DEPARTMENTS.map((d) => d.id));
-  for (const y of YEARS) for (const p of y.periods) for (const m of p.modules) assert.ok(ids.has(m.dept), m.code);
+  for (const y of YEARS) for (const m of y.modules) assert.ok(ids.has(m.dept), m.code);
   assert.equal(MONTH_PROJECTS.length, 3);
 });

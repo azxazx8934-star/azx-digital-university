@@ -1,0 +1,15 @@
+[package]
+name = "azx-labo"
+version = "0.1.0"
+edition = "2021"
+description = "Simulations du laboratoire AZX : mini-ordinateur et mini-Internet (WebAssembly, sans dépendance)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

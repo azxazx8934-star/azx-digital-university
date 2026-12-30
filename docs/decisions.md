@@ -10,3 +10,7 @@
 | 2026-12-18 | Actualités par flux RSS côté serveur | Gratuit, sans clé API | Adresses des flux à vérifier au 1er déploiement (non joignables depuis l'environnement de dev) |
 | 2026-12-18 | Professeur IA non implémenté | Fournisseur, clé et budget pas encore choisis | — |
 | 2026-12-18 | Semaines 2–12 rédigées par Claude, marquées « À vérifier » | Le PDF ne détaille que le chapitre 1 | Relecture par Azx |
+| 2026-12-30 | Rust/WebAssembly pour les simulations seulement, écrans en Next.js | Accord d'Azx ; la vitesse compte dans le laboratoire | — |
+| 2026-12-30 | WebAssembly sans dépendance, fichier compilé versionné | 60 Ko, pas de Rust à installer sur Vercel | — |
+| 2026-12-30 | Professeur IA par copier-coller vers Claude | Aucune clé ni dépense ; rien n'est envoyé sans Azx | Intégration directe si Azx choisit un budget |
+| 2026-12-30 | Cursus : 8 départements (25/20/15/12/10/7/7/4 %) | Plan d'Azx du 30/12/2026, remplace les 6 départements | Durée de chaque module |

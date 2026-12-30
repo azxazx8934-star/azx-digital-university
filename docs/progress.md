@@ -9,8 +9,15 @@
 - [x] Export d'activité lisible + sauvegarde/restauration
 - [x] Schéma Supabase prêt (non activé)
 
+## Fait — Cours pilote (30/12/2026)
+- [x] Cours interactif « Comment fonctionnent un ordinateur et Internet » en 9 étapes (`/cours/ordinateur-internet`)
+- [x] Laboratoire en Rust/WebAssembly : mini-ordinateur, mini-Internet, test de vitesse
+- [x] Professeur IA sans clé : la demande est préparée, Azx la colle dans son compte Claude
+- [x] Cursus aligné sur les 8 départements et les années Construire, Maîtriser, Innover
+- [x] Hors ligne : les pages enregistrées gardent aussi leurs scripts (cache `azx-v2`)
+
 ## Ensuite (par ordre proposé)
-1. Mise en ligne (Vercel) et test sur le téléphone d'Azx
+1. Avis d'Azx sur le cours pilote, corrections, puis autres cours sur ce modèle
 2. Synchro Supabase (compte d'Azx) + accès lecture de Claude
 3. Professeur IA (après choix du fournisseur et du budget)
 4. Anglais professionnel (15 min/jour)

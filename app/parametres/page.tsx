@@ -48,6 +48,7 @@ export default function Parametres() {
       <PageTitle title="Paramètres" />
 
       <div className="grid grid-cols-2 gap-2 md:hidden">
+        <Link href="/cursus" className="btn-ghost">🎓 Cursus 3 ans</Link>
         <Link href="/ressources" className="btn-ghost">🔗 Ressources</Link>
         <Link href="/actualites" className="btn-ghost">📰 Actualités</Link>
       </div>

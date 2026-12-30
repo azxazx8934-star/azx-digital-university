@@ -3,14 +3,27 @@
  * - Fichiers statiques Next (_next/static) : cache d'abord (ils ont un nom unique par version).
  * - /api/* : jamais mis en cache ici (données privées ou dynamiques).
  */
-const VERSION = "azx-v1";
+const VERSION = "azx-v2";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
-const OFFLINE_URLS = ["/", "/formation", "/cursus", "/carnet", "/ressources", "/actualites", "/parametres"];
+const OFFLINE_URLS = ["/", "/cours", "/cours/ordinateur-internet", "/wasm/azx_labo.wasm", "/formation", "/cursus", "/carnet", "/ressources", "/actualites", "/parametres"];
+
+/** Enregistre une page ET les fichiers (scripts, styles) dont elle a besoin pour marcher hors ligne. */
+async function savePage(url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) return;
+  const pages = await caches.open(PAGES);
+  const isHtml = (res.headers.get("Content-Type") || "").includes("text/html");
+  await pages.put(url, res.clone());
+  if (!isHtml) return;
+  const files = new Set((await res.text()).match(/\/_next\/static\/[^"'\\\s)]+\.(?:js|css)/g) || []);
+  const cache = await caches.open(STATIC);
+  await Promise.all([...files].map(async (f) => (await cache.match(f)) || cache.add(f).catch(() => {})));
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(PAGES).then((c) => c.addAll(OFFLINE_URLS).catch(() => {})).then(() => self.skipWaiting()),
+    Promise.all(OFFLINE_URLS.map((u) => savePage(u).catch(() => {}))).then(() => self.skipWaiting()),
   );
 });
 
@@ -26,16 +39,16 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "CACHE_URLS" && Array.isArray(event.data.urls)) {
     event.waitUntil(
-      caches.open(PAGES).then(async (c) => {
+      (async () => {
         let done = 0;
         for (const url of event.data.urls) {
           try {
-            await c.add(url);
+            await savePage(url);
           } catch (e) {}
           done++;
           if (event.source) event.source.postMessage({ type: "CACHE_PROGRESS", done, total: event.data.urls.length });
         }
-      }),
+      })(),
     );
   }
 });

@@ -1,5 +1,6 @@
 /**
- * Structure du parcours de 3 ans, reprise du « Plan fondateur V1 » (décembre 2026).
+ * Structure du parcours de 3 ans, reprise du plan d'Azx du 30/12/2026 (8 départements, années Construire, Maîtriser, Innover).
+ * Le détail mois par mois du premier plan reste dans l'historique Git (version du 18/12/2026).
  * Les leçons détaillées seront ajoutées module par module.
  */
 
@@ -7,30 +8,29 @@ export interface Department {
   id: string;
   num: string;
   name: string;
+  /** Part de la formation, en %. */
+  share: number;
   content: string;
   color: string; // classe Tailwind
 }
 
 export const DEPARTMENTS: Department[] = [
-  { id: "inf", num: "01", name: "Informatique fondamentale", content: "Ordinateurs, systèmes, outils et culture numérique.", color: "bg-sky-500" },
-  { id: "dev", num: "02", name: "Programmation", content: "Algorithmique, Python, HTML, CSS, JavaScript et SQL.", color: "bg-violet-500" },
-  { id: "sys", num: "03", name: "Systèmes, réseaux & cloud", content: "Linux, Windows Server, réseaux, virtualisation et cloud.", color: "bg-emerald-500" },
-  { id: "ia", num: "04", name: "IA & automatisation", content: "API, workflows, IA générative et intégration de services.", color: "bg-amber-500" },
-  { id: "sec", num: "05", name: "Cybersécurité", content: "Protection, surveillance, gestion des risques et incidents.", color: "bg-rose-500" },
-  { id: "dat", num: "06", name: "Data & entrepreneuriat", content: "Analyse, tableaux de bord, projets et création d'activité.", color: "bg-teal-500" },
+  { id: "dev", num: "01", name: "Génie logiciel et programmation", share: 25, content: "Algorithmes, Web, mobile, bases de données, cloud.", color: "bg-violet-500" },
+  { id: "ia", num: "02", name: "Intelligence artificielle et Machine Learning", share: 20, content: "Réseaux de neurones, agents, modèles de langage.", color: "bg-amber-500" },
+  { id: "mat", num: "03", name: "Mathématiques et logique", share: 15, content: "Logique, algèbre linéaire, probabilités, statistiques.", color: "bg-sky-500" },
+  { id: "ent", num: "04", name: "Entrepreneuriat et stratégie", share: 12, content: "Clients, produits numériques, SaaS, management.", color: "bg-teal-500" },
+  { id: "aut", num: "05", name: "Automatisation et systèmes", share: 10, content: "Ordinateurs, réseaux, automatisation avec l'IA.", color: "bg-emerald-500" },
+  { id: "sec", num: "06", name: "Cybersécurité défensive", share: 7, content: "Mots de passe, arnaques, sauvegardes, protection.", color: "bg-rose-500" },
+  { id: "ang", num: "07", name: "Anglais professionnel", share: 7, content: "Lire la documentation, écrire et parler à un client.", color: "bg-indigo-500" },
+  { id: "phi", num: "08", name: "Philosophie et pensée critique", share: 4, content: "Raisonner, vérifier, argumenter.", color: "bg-fuchsia-500" },
 ];
 
 export interface CurriculumModule {
   code: string;
   title: string;
-  notions: string;
   dept: string;
-}
-
-export interface Period {
-  label: string;
-  modules: CurriculumModule[];
-  project: string;
+  /** Cours déjà disponible. */
+  href?: string;
 }
 
 export interface Year {
@@ -38,152 +38,66 @@ export interface Year {
   title: string;
   goal: string;
   outcome: string;
-  periods: Period[];
+  modules: CurriculumModule[];
 }
 
 export const YEARS: Year[] = [
   {
     num: 1,
-    title: "Fondations techniques",
-    goal: "Comprendre le fonctionnement d'un ordinateur, acquérir les bases de la programmation et découvrir les réseaux.",
-    outcome:
-      "Être capable d'utiliser son environnement informatique, comprendre les bases des systèmes et réseaux, programmer de petits scripts et réaliser un premier site web. La priorité est la compréhension, pas la vitesse.",
-    periods: [
-      {
-        label: "Mois 1–3",
-        project: "Identifier les composants d'un ordinateur et expliquer leur rôle.",
-        modules: [
-          { code: "INF101", title: "Culture informatique", notions: "Matériel, logiciels, données, fichiers.", dept: "inf" },
-          { code: "INF102", title: "Architecture", notions: "Processeur, mémoire, stockage, périphériques.", dept: "inf" },
-          { code: "INF103", title: "Systèmes", notions: "Rôle d'un système d'exploitation.", dept: "inf" },
-        ],
-      },
-      {
-        label: "Mois 4–6",
-        project: "Installer un environnement de travail et réaliser des tâches simples en terminal.",
-        modules: [
-          { code: "INF104", title: "Windows & Linux", notions: "Interface, fichiers, comptes, terminal.", dept: "inf" },
-          { code: "INF105", title: "Internet", notions: "Web, navigateur, serveur, DNS.", dept: "inf" },
-          { code: "INF106", title: "Logique", notions: "Algorithmes, variables, conditions.", dept: "dev" },
-        ],
-      },
-      {
-        label: "Mois 7–9",
-        project: "Créer un site web simple et adapté au téléphone.",
-        modules: [
-          { code: "DEV201", title: "HTML", notions: "Structure d'une page.", dept: "dev" },
-          { code: "DEV202", title: "CSS", notions: "Styles et mise en page.", dept: "dev" },
-          { code: "DEV203", title: "JavaScript", notions: "Variables, fonctions, interactions.", dept: "dev" },
-        ],
-      },
-      {
-        label: "Mois 10–12",
-        project: "Créer un petit programme et représenter un réseau local de laboratoire.",
-        modules: [
-          { code: "DEV204", title: "Python", notions: "Bases de programmation.", dept: "dev" },
-          { code: "NET201", title: "Réseaux", notions: "IP, DNS, DHCP.", dept: "sys" },
-          { code: "NET202", title: "Réseau local", notions: "Routeurs, switches, protocoles.", dept: "sys" },
-        ],
-      },
+    title: "Construire",
+    goal: "Acquérir les bases et réaliser des projets simples.",
+    outcome: "Devenir autonome sur des projets simples et chercher ses premiers revenus dès le sixième mois, sans garantie de résultat.",
+    modules: [
+      { code: "A1-1", title: "Architecture des ordinateurs et Internet", dept: "aut", href: "/cours/ordinateur-internet" },
+      { code: "A1-2", title: "Algorithmique et structures de données", dept: "dev" },
+      { code: "A1-3", title: "HTML, CSS, JavaScript, Python", dept: "dev" },
+      { code: "A1-4", title: "Bases de données et API", dept: "dev" },
+      { code: "A1-5", title: "Automatisation avec l'IA", dept: "aut" },
+      { code: "A1-6", title: "Prospection et acquisition de clients", dept: "ent" },
+      { code: "A1-7", title: "Création de produits numériques", dept: "ent" },
     ],
   },
   {
     num: 2,
-    title: "Ingénierie et automatisation",
-    goal: "Apprendre à administrer des systèmes, connecter des outils et construire des automatisations utiles.",
-    outcome:
-      "Savoir installer et administrer des services simples, comprendre les échanges entre applications, manipuler des bases de données et créer des automatisations testées. Les déploiements seront d'abord réalisés dans des environnements de laboratoire.",
-    periods: [
-      {
-        label: "Mois 13–15",
-        project: "Monter une infrastructure de laboratoire avec plusieurs comptes et services.",
-        modules: [
-          { code: "SYS301", title: "Linux avancé", notions: "Utilisateurs, permissions, services.", dept: "sys" },
-          { code: "SYS302", title: "Windows Server", notions: "Comptes, domaines, stratégies.", dept: "sys" },
-          { code: "SYS303", title: "Réseaux avancés", notions: "Routage, VLAN, VPN (concepts et pratique en labo).", dept: "sys" },
-        ],
-      },
-      {
-        label: "Mois 16–18",
-        project: "Mettre en place une sauvegarde et suivre l'état d'un service de test.",
-        modules: [
-          { code: "SYS304", title: "Virtualisation", notions: "Machines virtuelles.", dept: "sys" },
-          { code: "SYS305", title: "Bases de données", notions: "SQL et conception.", dept: "dev" },
-          { code: "SYS306", title: "Supervision", notions: "Journaux, métriques, sauvegardes.", dept: "sys" },
-        ],
-      },
-      {
-        label: "Mois 19–21",
-        project: "Automatiser un processus administratif fictif avec contrôle humain.",
-        modules: [
-          { code: "AUT401", title: "Python avancé", notions: "Scripts et fichiers.", dept: "ia" },
-          { code: "AUT402", title: "API", notions: "Échanges entre applications.", dept: "ia" },
-          { code: "AUT403", title: "Workflows", notions: "Automatisation de tâches.", dept: "ia" },
-        ],
-      },
-      {
-        label: "Mois 22–24",
-        project: "Déployer une petite application et connecter un service IA de manière encadrée.",
-        modules: [
-          { code: "IA401", title: "Fondamentaux IA", notions: "Modèles, limites, vérification.", dept: "ia" },
-          { code: "IA402", title: "Intégration", notions: "Assistants et outils IA.", dept: "ia" },
-          { code: "CLD401/402", title: "Cloud & conteneurs", notions: "Services cloud, Docker, déploiement introductif.", dept: "sys" },
-        ],
-      },
+    title: "Maîtriser",
+    goal: "Passer des petits projets à un vrai produit.",
+    outcome: "Construire et exploiter un produit technologique complet.",
+    modules: [
+      { code: "A2-1", title: "Architecture logicielle avancée", dept: "dev" },
+      { code: "A2-2", title: "Développement web et mobile", dept: "dev" },
+      { code: "A2-3", title: "Cloud et déploiement", dept: "dev" },
+      { code: "A2-4", title: "Algèbre linéaire, probabilités et statistiques", dept: "mat" },
+      { code: "A2-5", title: "Machine Learning et réseaux de neurones", dept: "ia" },
+      { code: "A2-6", title: "Agents IA", dept: "ia" },
+      { code: "A2-7", title: "Création et commercialisation d'un SaaS", dept: "ent" },
     ],
   },
   {
     num: 3,
-    title: "Cybersécurité, données et projets",
-    goal: "Développer une spécialité principale, compléter ses compétences et préparer des réalisations présentables à un employeur ou à un client.",
-    outcome:
-      "Choisir une voie prioritaire : (A) systèmes, cloud et DevOps ; (B) cybersécurité défensive ; ou (C) automatisation, IA et données. Les autres domaines restent des compétences complémentaires.",
-    periods: [
-      {
-        label: "Mois 25–27",
-        project: "Établir un plan de sécurité pour un petit réseau fictif.",
-        modules: [
-          { code: "SEC501", title: "Sécurité", notions: "Principes, menaces et risques.", dept: "sec" },
-          { code: "SEC502", title: "Réseaux", notions: "Segmentation, pare-feu et règles défensives.", dept: "sec" },
-          { code: "SEC503", title: "Identités", notions: "Authentification et droits d'accès.", dept: "sec" },
-        ],
-      },
-      {
-        label: "Mois 28–30",
-        project: "Créer un tableau de bord de suivi à partir de données de test.",
-        modules: [
-          { code: "SEC504", title: "Surveillance", notions: "Journaux, alertes, détection et réponse aux incidents.", dept: "sec" },
-          { code: "DAT501", title: "Python Data", notions: "Manipulation de données.", dept: "dat" },
-          { code: "DAT502", title: "SQL avancé", notions: "Requêtes et qualité des données.", dept: "dat" },
-        ],
-      },
-      {
-        label: "Mois 31–33",
-        project: "Construire une application documentée avec tests et procédure de déploiement.",
-        modules: [
-          { code: "DAT503", title: "BI", notions: "Visualisation et indicateurs.", dept: "dat" },
-          { code: "ENG601", title: "Architecture", notions: "Conception et documentation.", dept: "dev" },
-          { code: "ENG602", title: "DevOps", notions: "Tests et déploiement continu, notions fondamentales.", dept: "sys" },
-        ],
-      },
-      {
-        label: "Mois 34–36",
-        project: "Présenter un projet complet, son fonctionnement, ses limites et sa documentation.",
-        modules: [
-          { code: "ENG603/604", title: "Sécurité des projets et automatisation avancée", notions: "Sécuriser et automatiser ses projets.", dept: "sec" },
-          { code: "BUS601", title: "Besoins clients et modèle économique", notions: "Comprendre un client, construire une offre.", dept: "dat" },
-          { code: "BUS602", title: "Devis, communication et gestion", notions: "Chiffrer, communiquer, gérer.", dept: "dat" },
-          { code: "PRO601", title: "Projet final", notions: "Projet complet présenté et documenté.", dept: "dat" },
-        ],
-      },
+    title: "Innover",
+    goal: "Se spécialiser et mener un projet innovant.",
+    outcome: "Développer une spécialisation technique solide et conduire un projet innovant de bout en bout.",
+    modules: [
+      { code: "A3-1", title: "Deep Learning", dept: "ia" },
+      { code: "A3-2", title: "Architecture des modèles de langage", dept: "ia" },
+      { code: "A3-3", title: "Intelligence artificielle multimodale", dept: "ia" },
+      { code: "A3-4", title: "Systèmes distribués", dept: "dev" },
+      { code: "A3-5", title: "Recherche et expérimentation scientifique", dept: "mat" },
+      { code: "A3-6", title: "Management et stratégie internationale", dept: "ent" },
+      { code: "A3-7", title: "Développement d'une entreprise technologique", dept: "ent" },
     ],
   },
 ];
 
+/** Les neuf étapes de chaque cours, demandées par Azx. */
 export const METHOD_STEPS = [
-  { n: 1, title: "Comprendre", sub: "Cours simple" },
-  { n: 2, title: "Observer", sub: "Schémas & vidéos" },
-  { n: 3, title: "Pratiquer", sub: "Exercices guidés" },
-  { n: 4, title: "Vérifier", sub: "Évaluation" },
-  { n: 5, title: "Construire", sub: "Projet concret" },
+  "Introduction animée",
+  "Explication progressive",
+  "Illustrations interactives",
+  "Démonstration pratique",
+  "Exercices progressifs",
+  "Laboratoire",
+  "Professeur IA",
+  "Évaluation corrigée",
+  "Projet concret",
 ];

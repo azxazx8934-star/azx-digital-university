@@ -6,6 +6,8 @@ import { counts, pct, streak, todayLesson, bestQuiz } from "@/lib/progress";
 import { getLesson, WEEKS, MONTHS } from "@/content/formation";
 import { CHANGELOG } from "@/content/changelog";
 import { ProgressBar, StateBadge, VerifyBadge } from "@/components/ui";
+import { COURSE } from "@/content/cours/ordinateur-internet";
+import { courseProgress } from "@/lib/cours";
 import { NewsPreview } from "@/components/NewsPreview";
 
 export default function Dashboard() {
@@ -14,6 +16,7 @@ export default function Dashboard() {
   const today = todayLesson(d);
   const last = d.lastLessonId ? getLesson(d.lastLessonId) : undefined;
   const s = streak(d);
+  const cours = courseProgress(d);
   const unseen = d.lastSeenChangelog ? CHANGELOG.slice(0, CHANGELOG.findIndex((x) => x.id === d.lastSeenChangelog)) : CHANGELOG;
   const quizzesDone = WEEKS.filter((w) => bestQuiz(d, w.num)).length;
 
@@ -42,6 +45,16 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      <div className="card">
+        <p className="text-sm text-slate-500">Cours interactif</p>
+        <h2 className="text-xl font-bold">{COURSE.title}</h2>
+        <ProgressBar value={pct(cours.done, cours.total)} className="mt-3" />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm text-slate-500">{cours.done} étape{cours.done > 1 ? "s" : ""} sur {cours.total}{cours.passed && ", évaluation validée"}</span>
+          <Link className="btn-primary" href={`${COURSE.href}#etape-${cours.next}`}>{cours.done === 0 ? "Commencer" : cours.done === cours.total ? "Revoir" : `Continuer à l'étape ${cours.next}`}</Link>
+        </div>
+      </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="card md:col-span-2">
