@@ -6,7 +6,7 @@
 const VERSION = "azx-v2";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
-const OFFLINE_URLS = ["/", "/cours", "/cours/ordinateur-internet", "/wasm/azx_labo.wasm", "/formation", "/cursus", "/carnet", "/ressources", "/actualites", "/parametres"];
+const OFFLINE_URLS = ["/", "/cours", "/cours/ordinateur-internet", "/wasm/azx_labo.wasm", "/programme", "/formation", "/cursus", "/carnet", "/ressources", "/actualites", "/parametres"];
 
 /** Enregistre une page ET les fichiers (scripts, styles) dont elle a besoin pour marcher hors ligne. */
 async function savePage(url) {

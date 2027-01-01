@@ -66,7 +66,7 @@ export function LessonView({ id }: { id: string }) {
 
       {day.videos && day.videos.length > 0 && (
         <section className="card">
-          <h2 className="font-semibold">Vidéo / ressource (20 min)</h2>
+          <h2 className="font-semibold">Vidéo ou ressource</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {day.videos.map((v) => (
               <li key={v.url}>
@@ -104,6 +104,8 @@ export function LessonView({ id }: { id: string }) {
 
       <NoteBox id={id} initial={d.notes[id]?.text ?? ""} />
 
+      <Link className="btn-primary min-h-11 w-full" href={`/programme/${week.num}/${day.num}#principal`}>Revenir à ma séance de 3 h</Link>
+
       <nav className="flex flex-wrap justify-between gap-2">
         {prev ? (
           <Link className="btn-ghost" href={`/formation/${prev.week.num}/${prev.day.num}`}>← S{prev.week.num} J{prev.day.num}</Link>
@@ -113,7 +115,7 @@ export function LessonView({ id }: { id: string }) {
         {day.num === 6 ? (
           <Link className="btn-primary" href={`/formation/${week.num}/evaluation`}>Évaluation de la semaine →</Link>
         ) : next ? (
-          <Link className="btn-primary" href={`/formation/${next.week.num}/${next.day.num}`}>Séance suivante →</Link>
+          <Link className="btn-ghost" href={`/formation/${next.week.num}/${next.day.num}`}>Leçon suivante →</Link>
         ) : null}
       </nav>
     </article>
@@ -124,7 +126,7 @@ function Exercise({ ex }: { ex: { title: string; steps: string[]; correction?: s
   const [show, setShow] = useState(false);
   return (
     <section className="card">
-      <p className="text-xs font-semibold tracking-wide text-emerald-600 uppercase dark:text-emerald-400">Pratique (50 min)</p>
+      <p className="text-xs font-semibold tracking-wide text-emerald-600 uppercase dark:text-emerald-400">Pratique</p>
       <h2 className="font-semibold">{ex.title}</h2>
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
         {ex.steps.map((s) => (

@@ -1,0 +1,103 @@
+import type { MainGoal } from "./types";
+
+const g = (goal: string, challenge?: string): MainGoal => ({ goal, challenge });
+
+/** Objectif vérifiable et défi de chaque séance principale : SEANCES[semaine - 1][jour - 1]. */
+export const SEANCES: MainGoal[][] = [
+  [
+    g("Transformer une donnée brute en information, et nommer les quatre pièces d'un ordinateur."),
+    g("Décrire l'entrée, le traitement, la sortie et le stockage de n'importe quelle application."),
+    g("Classer dix éléments en matériel ou logiciel, et lire un nombre écrit en octets."),
+    g("Écrire un petit programme pour le mini-ordinateur et le voir s'exécuter."),
+    g("Trouver le processeur et la RAM de ton PC, et réussir l'évaluation du cours interactif."),
+    g("Rendre ton premier projet et réussir le quiz de la semaine avec 8 sur 10 ou plus."),
+  ],
+  [
+    g("Donner le nom, les cœurs et la fréquence de ton processeur, et dire à quoi ils servent.", "Compare deux ordinateurs en vente sur Internet : note leur processeur, leurs cœurs et leur prix. Écris en cinq lignes lequel tu choisirais pour programmer, et pourquoi."),
+    g("Prouver avec une mesure que la RAM se remplit quand tu ouvres des onglets.", "Mesure la RAM utilisée avec 0, 5, 10 et 15 onglets. Trace la courbe à la main et écris ce qu'elle montre."),
+    g("Dire combien il te reste de place et faire une vraie copie de sauvegarde.", "Trouve les cinq plus gros fichiers de ton PC. Calcule combien de photos de 3 Mo tiennent dans l'espace libre."),
+    g("Dessiner les liens entre les composants sans regarder la leçon.", "Diagnostique trois pannes par écrit : le PC chauffe et ralentit, l'écran reste noir, les jeux saccadent. Quel composant soupçonner, et pourquoi ?"),
+    g("Reconnaître chaque port de ton PC et dire ce qu'on peut y brancher.", "Une boutique te demande la liste d'achat pour un poste de caisse : écran, clavier, imprimante, réseau. Écris chaque câble et chaque port nécessaires."),
+    g("Rendre une fiche complète de ton PC, compréhensible par un débutant.", "Ajoute à ta fiche un verdict : trois choses que ce PC fait bien, deux limites, et la première pièce à améliorer. Fais-la lire à quelqu'un et corrige ce qu'il ne comprend pas."),
+  ],
+  [
+    g("Expliquer ce qui se passe quand tu double-cliques sur un fichier.", "Écris l'histoire d'un double-clic en huit étapes, du doigt à l'écran, en nommant le système, l'application et le fichier."),
+    g("Ouvrir, ranger et changer de fenêtre uniquement au clavier.", "Pose la souris pendant 20 minutes. Crée un dossier, un fichier texte, écris trois lignes, enregistre et ferme, sans elle. Note les raccourcis qui t'ont manqué."),
+    g("Créer, copier, déplacer, renommer et récupérer un fichier sans hésiter.", "Range ton dossier Téléchargements : crée quatre catégories, déplace au moins vingt fichiers et supprime les doublons après vérification."),
+    g("Écrire le chemin complet d'un fichier et le retrouver à partir de ce chemin.", "Dessine l'arbre complet de AZX_FORMATION, puis écris le chemin de cinq fichiers de mémoire. Vérifie chacun dans l'Explorateur."),
+    g("Te déplacer et créer des dossiers dans un terminal.", "Recrée toute la structure AZX_FORMATION dans un dossier essai, uniquement avec mkdir et cd. Affiche ensuite le contenu avec ls."),
+    g("Retrouver n'importe quel fichier de cours en moins de 20 secondes.", "Demande à quelqu'un de te citer cinq fichiers au hasard, ou tire-les au sort. Chronomètre-toi pour chacun, puis améliore les noms qui t'ont ralenti."),
+  ],
+  [
+    g("Citer trois services Internet qui ne sont pas le Web.", "Liste les dix applications que tu utilises le plus. Pour chacune : utilise-t-elle Internet ? Le Web ? Que fait-elle encore en mode avion ? Vérifie en l'activant."),
+    g("Trouver ton adresse IP et celle de ton routeur.", "Dessine le réseau de ta maison : chaque appareil, son adresse IP quand tu peux la lire, le routeur et l'opérateur."),
+    g("Montrer dans ton navigateur où sont le cache et les cookies.", "Ouvre le même site en fenêtre normale puis privée. Note ce qui change (connexion, langue, panier) et explique-le avec le mot cookie."),
+    g("Découper une adresse web en ses quatre parties et interroger le DNS.", "Interroge le DNS pour cinq sites. Ensuite, repère l'adresse trompeuse parmi : paypal.com.verif-compte.net, www.paypal.com, paypal.com/login. Explique comment tu le sais."),
+    g("Lire les requêtes d'une page et leurs codes dans les outils du navigateur.", "Dans l'onglet Réseau, compare deux sites : nombre de requêtes, poids total, requête la plus lourde. Lequel choisir avec peu de connexion ?"),
+    g("Raconter le trajet d'une page en deux minutes, sans notes.", "Enregistre-toi en train d'expliquer ton schéma. Réécoute : il doit contenir client, DNS, routeur, serveur, requête, réponse et HTTPS. Refais-le jusqu'à ce que tout y soit."),
+  ],
+  [
+    g("Découper un problème en étapes qu'une autre personne peut suivre.", "Écris les étapes pour préparer un plat que tu connais. Donne-les à quelqu'un qui les suit à la lettre, sans ton aide. Corrige chaque étape mal comprise."),
+    g("Nommer les entrées, le traitement et les sorties avant d'écrire un algorithme.", "Fais le tableau entrées, traitement, sorties de trois applications réelles : calculatrice, recharge Mobile Money, météo."),
+    g("Repérer et corriger toutes les ambiguïtés d'une consigne.", "Écris la consigne pour dessiner une maison en dix instructions. Une personne dessine sans voir ton modèle. Compare, puis réécris les consignes floues."),
+    g("Écrire une décision à trois cas sans en oublier un.", "Écris le pseudo-code des frais d'un transfert d'argent : 100 F jusqu'à 5 000 F, 2 % jusqu'à 100 000 F, 1 % au-delà. Teste à la main 5 000, 5 001, 100 000 et 200 000. (Réponses : 100 ; environ 100 ; 2 000 ; 2 000.)"),
+    g("Exécuter une boucle à la main, ligne par ligne, et trouver son erreur.", "Écris le pseudo-code qui additionne les nombres de 1 à 10. Remplis un tableau avec la valeur des variables à chaque tour. Résultat attendu : 55."),
+    g("Écrire l'algorithme d'une moyenne et expliquer chaque ligne.", "Étends-le : il affiche aussi la meilleure note, la plus basse, et refuse une note hors de 0 à 20. Teste avec 12, 8, 17 (moyenne 12,33)."),
+  ],
+  [
+    g("Nommer balise, attribut, valeur et contenu dans n'importe quelle ligne HTML.", "Ouvre le code source d'un site simple (Ctrl + U). Recopie dix balises différentes et écris le rôle de chacune."),
+    g("Écrire de mémoire le squelette d'une page et l'ouvrir dans le navigateur.", "Supprime ton fichier et réécris le squelette sans modèle, trois fois. Objectif : moins de trois minutes et aucune erreur."),
+    g("Structurer un texte avec une hiérarchie de titres correcte.", "Prends un article de journal de ton choix et refais sa structure en HTML : un h1, des h2, des paragraphes, deux mots importants."),
+    g("Relier deux pages entre elles dans les deux sens.", "Ajoute une troisième page rangée dans un sous-dossier pages/, et fais fonctionner les six liens entre les trois pages."),
+    g("Afficher une image et la décrire pour quelqu'un qui ne la voit pas.", "Crée une page galerie de six images, chacune avec alt et légende. Réduis le poids de chaque image sous 200 Ko."),
+    g("Publier sur ton PC une page de présentation complète, sans donnée privée.", "Fais relire ta page par quelqu'un pendant 30 secondes, puis demande-lui ce que tu fais et pour qui. S'il ne sait pas répondre, réécris le titre et le premier paragraphe."),
+  ],
+  [
+    g("Choisir la bonne balise sémantique pour chaque zone d'une page.", "Dessine le plan de trois sites connus en nommant chaque zone : header, nav, main, section, article, aside, footer."),
+    g("Parcourir toute ta page au clavier, sans souris.", "Fais un audit : images sans alt, liens « cliquez ici », titres qui sautent un niveau. Corrige tout ce que tu trouves, puis refais le test avec Tab."),
+    g("Construire un tableau avec de vrais en-têtes.", "Fais le tableau des ventes d'une boutique : cinq produits, prix, quantité, total par ligne et total général. Vérifie les calculs."),
+    g("Construire un formulaire où chaque champ a son étiquette.", "Crée le formulaire de commande d'un restaurant : plat (liste), quantité, heure, livraison ou sur place (boutons radio), remarque."),
+    g("Empêcher l'envoi d'un formulaire incomplet, sans JavaScript.", "Ajoute à ta commande : quantité entre 1 et 20, téléphone de 8 chiffres avec pattern. Essaie dix saisies fausses et note le message obtenu."),
+    g("Rendre un formulaire de contact que quelqu'un d'autre remplit sans aide.", "Fais-le tester par une personne sur téléphone. Note chaque hésitation, corrige, puis refais tester."),
+  ],
+  [
+    g("Relier une feuille de style et changer toute la page d'un seul endroit.", "Applique la même feuille à tes trois pages. Change ensuite une seule ligne pour modifier la couleur de toutes."),
+    g("Prévoir quelle règle gagne, avant de recharger la page.", "Écris cinq conflits de règles. Pour chacun, note ta prévision, puis vérifie. Recommence jusqu'à cinq sur cinq."),
+    g("Choisir trois couleurs lisibles et une taille de texte confortable.", "Mesure le contraste de tes couleurs dans les outils du navigateur (F12, clique sur le carré de couleur). Corrige tout ce qui est sous 4,5."),
+    g("Calculer la largeur réelle d'une boîte.", "Calcule à la main la largeur affichée : width 300, padding 20, bordure 2, sans box-sizing (344), puis avec border-box (300). Vérifie les deux dans l'inspecteur."),
+    g("Dessiner un bouton avec ses trois états : normal, survol, clavier.", "Crée une famille de trois boutons cohérents : principal, secondaire, danger. Ils doivent aussi être visibles quand on arrive dessus avec Tab."),
+    g("Rendre une carte de présentation que tu oserais envoyer.", "Trouve une carte que tu aimes sur un site et reproduis sa mise en forme sans regarder son code. Compare côte à côte et corrige trois différences."),
+  ],
+  [
+    g("Expliquer pourquoi un élément prend toute la ligne et un autre non.", "Fais une page avec dix éléments et prévois pour chacun block ou inline. Vérifie dans l'inspecteur et note tes erreurs."),
+    g("Aligner et répartir des éléments avec Flexbox.", "Reproduis trois barres de navigation : logo à gauche et menu à droite, tout centré, puis menu réparti sur toute la largeur."),
+    g("Construire une grille de cartes qui s'adapte seule.", "Construis la page catalogue d'une boutique : huit produits avec image, nom et prix, alignés proprement."),
+    g("Remplacer les tailles rigides par des tailles souples.", "Agrandis le texte du navigateur à 200 %. Tout doit rester lisible sans défilement horizontal. Corrige ce qui casse."),
+    g("Adapter une page à trois largeurs d'écran.", "Ouvre ta page sur ton vrai téléphone, pas seulement dans le simulateur. Note trois défauts et corrige-les."),
+    g("Rendre une page d'accueil utilisable sur téléphone et PC.", "Refais la page d'accueil d'un vrai commerce de ton quartier. C'est ta première pièce de portfolio : soigne le nom, l'adresse et le bouton de contact."),
+  ],
+  [
+    g("Faire apparaître un message de ton script dans la console.", "Fais afficher à ton script cinq messages, dont la date du jour et le résultat de 365 × 3. Puis casse-le exprès et lis l'erreur."),
+    g("Choisir entre let et const et expliquer pourquoi.", "Écris la fiche d'un produit en variables (nom, prix, stock). Simule trois ventes et affiche le stock après chacune."),
+    g("Prévoir le type d'une valeur avant de le vérifier.", "Fais un tableau de quinze valeurs avec ta prévision, puis vérifie avec typeof. Explique pourquoi typeof null surprend."),
+    g("Expliquer pourquoi \"10\" + 5 donne 105.", "Écris un convertisseur FCFA vers euros (1 € = 655,957 FCFA). Teste 10 000 FCFA : tu dois trouver environ 15,24 €."),
+    g("Lire un message d'erreur et trouver la ligne fautive.", "Prends un script qui marche et introduis cinq erreurs différentes, une à la fois. Pour chacune, recopie le message et sa signification."),
+    g("Rendre une calculatrice en console qui traite les quatre opérations.", "Ajoute le pourcentage et le cas de la division par zéro, avec un message clair. Teste dix calculs et vérifie-les à la main."),
+  ],
+  [
+    g("Prévoir le résultat d'une condition qui combine ET, OU et NON.", "Écris la condition d'une remise : client fidèle ET achat de plus de 10 000 F, OU jour de promotion. Teste les huit combinaisons possibles."),
+    g("Écrire une décision à cinq cas qui ne se trompe sur aucune limite.", "Transforme en code les frais de transfert de la semaine 5. Teste 5 000, 5 001, 100 000 et 200 000, et compare à tes calculs à la main."),
+    g("Écrire une boucle qui s'arrête au bon moment.", "Affiche un triangle d'étoiles de cinq lignes, puis les tables de 1 à 10. Ensuite, trouve le nombre de mois pour épargner 300 000 F à 35 000 F par mois. (Réponse : 9.)"),
+    g("Écrire une fonction qui renvoie un résultat réutilisable.", "Écris prixTTC(prix, taux), remise(prix, pourcentage) et prixFinal qui utilise les deux. Teste chacune avec trois valeurs calculées à la main."),
+    g("Parcourir une liste pour en tirer un total ou un maximum.", "À partir de sept ventes, calcule le total, la moyenne, la meilleure vente et le nombre de ventes au-dessus de 5 000 F, sans fonction toute faite."),
+    g("Rendre un programme de caisse qui applique une règle de remise.", "Ajoute un reçu lisible : chaque article, la remise, le total. Essaie une liste vide et un prix négatif : ton programme doit réagir proprement."),
+  ],
+  [
+    g("Expliquer ce qu'est le DOM en le modifiant devant quelqu'un.", "Sur un site connu, change dans la console trois textes et une couleur. Explique pourquoi tout revient après rechargement."),
+    g("Modifier un texte et une classe depuis ton script.", "Ajoute un bouton mode sombre à ta page : il ajoute ou enlève une classe sur body."),
+    g("Faire réagir une page à un clic et à une saisie.", "Fais un calculateur de prix : quantité et prix unitaire saisis, total affiché en direct, bouton remise à zéro."),
+    g("Afficher le bon message d'erreur sous le bon champ.", "Écris une liste de douze saisies à tester, dont des cas bizarres (espaces seuls, 200 caractères). Ton formulaire doit répondre correctement aux douze."),
+    g("Faire fonctionner les six fonctions de ton projet final.", "Fais tester ton projet sur un autre appareil. Note chaque bug avec trois informations : ce que tu as fait, ce que tu attendais, ce qui s'est passé. Corrige les deux plus gênants."),
+    g("Présenter ton projet et expliquer n'importe quelle ligne de ton code.", "Enregistre une démonstration de trois minutes : le besoin, le fonctionnement, un problème résolu. Elle ira dans ton portfolio, comme preuve d'expérience datée."),
+  ],
+];

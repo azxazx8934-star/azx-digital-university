@@ -20,7 +20,7 @@ export default function Cours() {
         <p className="mt-1 text-sm text-slate-500">{p.done} étape{p.done > 1 ? "s" : ""} sur {p.total}, {duration(STEPS.reduce((a, s) => a + s.minutes, 0))} au total{p.best !== undefined && `, meilleure évaluation ${p.best} sur 12`}</p>
         <Link className="btn-primary mt-4 min-h-11" href={`${COURSE.href}#etape-${p.next}`}>{p.done === 0 ? "Commencer" : p.done === p.total ? "Revoir le cours" : `Continuer à l'étape ${p.next}`}</Link>
       </section>
-      <p className="text-sm text-slate-500">Les prochains cours seront construits sur ce modèle, après ton avis sur le cours pilote. En attendant, la <Link href="/formation" className="text-indigo-600 underline dark:text-indigo-400">formation de 3 mois</Link> reste disponible.</p>
+      <p className="text-sm text-slate-500">Les prochains cours seront construits sur ce modèle, après ton avis sur le cours pilote. Il est réparti sur la première semaine de <Link href="/programme" className="text-indigo-600 underline dark:text-indigo-400">ton programme</Link>.</p>
     </div>
   );
 }

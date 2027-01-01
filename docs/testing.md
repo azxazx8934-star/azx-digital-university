@@ -4,6 +4,11 @@ Commandes : `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
 Rust (si `rust/labo` change) : `npm run test:rust`, puis `npm run build:wasm`. Le fichier `public/wasm/azx_labo.wasm` est versionné, car Vercel n'a pas besoin de Rust.
 
+## Résultats : 01/01/2027 (programme précis et allemand)
+- Lint, TypeScript, build : OK. Tests unitaires : 26/26 OK, dont durées de chaque bloc, questions, tests de mots et heures du cursus. Rust inchangé, non relancé.
+- Chrome headless, 390 et 1280 px : 7 écrans sans débordement ni erreur de console ; questions corrigées, séance terminée puis passage à la suivante, test de mots.
+- Non testé : voix allemande sur un vrai appareil, vrais téléphones. Contenu d'allemand à faire relire ; page de la Deutsche Welle non ouverte (bloquée ici).
+
 ## Résultats — 30/12/2026 (Cahier d'écolier et animations)
 - Lint, TypeScript, build : OK. Tests unitaires : 19/19 OK. Rust inchangé, non relancé.
 - Chrome headless, 360, 390 et 1280 px, clair et sombre : 9 écrans sans débordement ni erreur de console ; parcours complet du cours refait, hors ligne compris.

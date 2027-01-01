@@ -12,9 +12,10 @@ export function FormationOverview() {
   return (
     <div className="space-y-8">
       <PageTitle
-        title="Formation intensive — 3 mois"
-        sub="De zéro aux premières réalisations Web · Informatique, logique, HTML, CSS, JavaScript · environ 2 h par jour, 6 jours sur 7."
+        title="Toutes les leçons"
+        sub="Les 72 leçons d'informatique, pour relire ou chercher une notion. Pour savoir quoi faire aujourd'hui, ouvre ton programme."
       />
+      <Link href="/programme" className="btn-primary min-h-11">Ouvrir mon programme</Link>
       <div className="card text-sm text-slate-600 dark:text-slate-300">
         <strong className="text-slate-900 dark:text-white">Règle importante :</strong> ne cherche pas à mémoriser tout le cours d&apos;un seul coup. Lis, teste sur ton ordinateur, explique avec tes propres mots, puis réalise les exercices sans regarder la correction.
       </div>
@@ -70,7 +71,7 @@ export function FormationOverview() {
 
       <div className="card text-sm text-slate-600 dark:text-slate-300">
         <p className="font-semibold text-slate-900 dark:text-white">Ce que nous ne ferons pas pendant ces 3 mois</p>
-        <p className="mt-1">Python avancé, bases de données, cloud, cybersécurité spécialisée, IA et développement mobile viendront ensuite. Une base solide sera plus utile qu&apos;une liste de notions survolées.</p>
+        <p className="mt-1">Python, bases de données, cloud, cybersécurité spécialisée et développement mobile viendront ensuite (voir le cursus de 3 ans). Une base solide sera plus utile qu&apos;une liste de notions survolées.</p>
       </div>
     </div>
   );

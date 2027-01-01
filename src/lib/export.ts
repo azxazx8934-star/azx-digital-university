@@ -2,7 +2,9 @@ import { LESSONS, WEEKS, getLesson } from "@/content/formation";
 import { lessonId, quizId } from "@/content/types";
 import type { AppData } from "./store";
 import { COURSE, COURSE_QUIZ, CHALLENGES, EXERCISES, PROJECT, QUIZ, STEPS, challengeKey, exerciseKey, fieldKey, stepKey } from "@/content/cours/ordinateur-internet";
-import { counts, streak, todayLesson } from "./progress";
+import { counts, streak } from "./progress";
+import { SESSIONS } from "@/content/programme";
+import { blockDone, currentSession, programmeProgress, scoreKey } from "./programme";
 
 /**
  * Export lisible de l'activité, conçu pour être lu par Claude (ou un humain).
@@ -32,7 +34,12 @@ export function buildExport(d: AppData) {
       })),
     };
   });
-  const t = todayLesson(d);
+  const t = currentSession(d);
+  const p = programmeProgress(d);
+  const last = (key: string) => {
+    const a = d.quizzes[key]?.at(-1);
+    return a && `${a.score}/${a.total}`;
+  };
   return {
     app: "AZX DIGITAL UNIVERSITY",
     format: "azx-activity-v1",
@@ -43,6 +50,7 @@ export function buildExport(d: AppData) {
       comprises: c.compris,
       validees: c.valide,
       serie_jours: streak(d),
+      programme: `${p.done}/${p.total} séances terminées`,
       prochaine_seance: `S${t.week.num} J${t.day.num} — ${t.day.title}`,
       derniere_seance_ouverte: d.lastLessonId ? `${d.lastLessonId} — ${getLesson(d.lastLessonId)?.day.title ?? ""}` : null,
       entrees_carnet: d.journal.length,
@@ -62,6 +70,12 @@ export function buildExport(d: AppData) {
         projet: Object.fromEntries(PROJECT.fields.map((f) => [f.label, d.notes[fieldKey(f.id)]?.text || undefined])),
       },
     ],
+    programme: SESSIONS.filter((s) => s.blocks.some((b) => blockDone(d, s, b.id)) || last(scoreKey(s.id, "allemand")) || last(scoreKey(s.id, "second"))).map((s) => ({
+      seance: s.num,
+      blocs_termines: s.blocks.filter((b) => blockDone(d, s, b.id)).map((b) => `${b.subject} : ${b.title}`),
+      score_allemand: last(scoreKey(s.id, "allemand")),
+      score_seconde_matiere: last(scoreKey(s.id, "second")),
+    })),
     semaines: weeks,
     carnet: d.journal,
     livrables: d.deliverables,
@@ -84,6 +98,8 @@ export const ALL_PAGE_URLS = [
   "/cours",
   COURSE.href,
   "/wasm/azx_labo.wasm",
+  "/programme",
+  ...SESSIONS.map((s) => s.href),
   "/formation",
   "/cursus",
   "/carnet",

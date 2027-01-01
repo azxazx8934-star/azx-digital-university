@@ -4,6 +4,13 @@
  */
 export const CHANGELOG = [
   {
+    id: "2027-01-01-programme",
+    date: "2027-01-01",
+    title: "Ton programme, séance par séance, avec l'allemand",
+    text: "72 séances de 3 h découpées en minutes, avec un objectif et un critère de fin pour chaque bloc. 45 minutes d'allemand par jour, des maths, de l'anglais et ton entreprise. Le cursus de 3 ans dit maintenant ce que tu sauras faire à chaque module.",
+    href: "/programme",
+  },
+  {
     id: "2026-12-30-cahier",
     date: "2026-12-30",
     title: "Ton application devient un cahier d'écolier",

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useData, useHydrated, setLastSeenChangelog } from "@/lib/store";
-import { bestStreak, counts, pct, streak, weekActivity, todayLesson, bestQuiz } from "@/lib/progress";
-import { getLesson, WEEKS, MONTHS } from "@/content/formation";
+import { bestStreak, counts, pct, streak, weekActivity, bestQuiz } from "@/lib/progress";
+import { WEEKS } from "@/content/formation";
 import { CHANGELOG } from "@/content/changelog";
-import { ProgressBar, StateBadge, VerifyBadge } from "@/components/ui";
-import { COURSE } from "@/content/cours/ordinateur-internet";
+import { ProgressBar } from "@/components/ui";
 import { courseProgress } from "@/lib/cours";
+import { blockDone, blocksDone, currentSession, programmeProgress } from "@/lib/programme";
 import { MotionNotice } from "@/components/Mouvement";
 import { SceneAccueil } from "@/components/SceneAccueil";
 import { Girafe } from "@/components/Girafe";
@@ -22,8 +22,8 @@ export default function Dashboard() {
   const d = useData();
   const hydrated = useHydrated();
   const c = counts(d);
-  const today = todayLesson(d);
-  const last = d.lastLessonId ? getLesson(d.lastLessonId) : undefined;
+  const today = currentSession(d);
+  const prog = programmeProgress(d);
   const s = streak(d);
   const cours = courseProgress(d);
   const unseen = d.lastSeenChangelog ? CHANGELOG.slice(0, CHANGELOG.findIndex((x) => x.id === d.lastSeenChangelog)) : CHANGELOG;
@@ -54,13 +54,14 @@ export default function Dashboard() {
       <section className="relative overflow-hidden rounded-[18px] bg-[var(--menu)] text-white md:grid md:grid-cols-2">
         <div className="bg-slate-100 dark:bg-slate-800"><SceneAccueil /></div>
         <div className="flex flex-col justify-center p-5">
-          <p className="text-sm text-blue-100">{cours.done === 0 ? "Ton premier cours interactif" : cours.passed ? "Évaluation validée" : "Ton cours en cours"}</p>
-          <h2 className="text-lg text-balance md:text-xl">{COURSE.title}</h2>
+          <p className="text-sm text-blue-100">Séance {today.num} sur {prog.total}, semaine {today.week.num}, jour {today.day.num}</p>
+          <h2 className="text-lg text-balance md:text-xl">{today.day.title}</h2>
+          <p className="mt-1 text-sm text-blue-100">{today.main.goal}</p>
           <div className="mt-3 flex items-center gap-3">
-            <ProgressBar value={pct(cours.done, cours.total)} className="!bg-white/25 [&>div]:!bg-amber-400" />
-            <span className="shrink-0 text-sm">{cours.done} sur {cours.total}</span>
+            <ProgressBar value={pct(prog.done, prog.total)} className="!bg-white/25 [&>div]:!bg-amber-400" />
+            <span className="shrink-0 text-sm">{prog.done} sur {prog.total}</span>
           </div>
-          <Link className="btn-primary mt-4 min-h-11 self-start !px-6 !text-base" href={`${COURSE.href}#etape-${cours.next}`}>{cours.done === 0 ? "Commencer" : cours.done === cours.total ? "Revoir" : `Continuer à l'étape ${cours.next}`}</Link>
+          <Link className="btn-primary mt-4 min-h-11 self-start !px-6 !text-base" href={today.href}>{blocksDone(d, today) ? "Continuer ma séance" : "Commencer ma séance"}</Link>
         </div>
       </section>
       <MotionNotice />
@@ -96,25 +97,18 @@ export default function Dashboard() {
         </div>
 
         <div className="card md:col-span-2">
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Séance du jour</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Semaine {today.week.num} · {today.week.code} · Jour {today.day.num}
-          </p>
-          <h2 className="mt-1 text-xl font-bold">{today.day.title}</h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{today.day.plan}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <StateBadge state={d.lessons[today.id]?.state} />
-            <VerifyBadge source={today.week.source} />
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link className="btn-primary" href={`/formation/${today.week.num}/${today.day.num}`}>Commencer la séance</Link>
-            {last && last.id !== today.id && (
-              <Link className="btn-ghost" href={`/formation/${last.week.num}/${last.day.num}`}>
-                Reprendre : S{last.week.num} J{last.day.num}
-              </Link>
-            )}
-          </div>
-          <p className="mt-4 text-xs text-slate-500">Rythme conseillé : 40 min de cours · 20 min de vidéo · 50 min de pratique · 10 min de révision.</p>
+          <h2>Mes 3 heures d&apos;aujourd&apos;hui</h2>
+          <ol className="mt-2 divide-y divide-slate-200 dark:divide-slate-700">
+            {today.blocks.map((b) => (
+              <li key={b.id}>
+                <Link href={`${today.href}#${b.id}`} className="flex min-h-14 items-center gap-3 py-2">
+                  <span className={`grid h-11 w-14 shrink-0 place-items-center rounded-xl border-2 text-sm font-bold ${blockDone(d, today, b.id) ? "border-emerald-600 text-emerald-700 dark:text-emerald-400" : "border-slate-300 dark:border-slate-600"}`}>{blockDone(d, today, b.id) ? "✓" : `${b.minutes} min`}</span>
+                  <span className="min-w-0 flex-1 leading-snug"><span className="block font-bold">{b.subject}</span><span className="block text-sm text-slate-600 dark:text-slate-300">{b.title}</span></span>
+                  <span aria-hidden className="text-xl text-slate-400">›</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 
@@ -123,7 +117,12 @@ export default function Dashboard() {
           <h2>Mes matières</h2>
           <Link href="/cursus" className="text-sm text-indigo-600 underline dark:text-indigo-300">Tout voir</Link>
         </div>
-        <ul className="mt-2 grid gap-2.5 md:grid-cols-2">
+        <Link href="/programme" className="card mt-2 flex items-center gap-3 !p-3">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">45 min</span>
+          <span className="min-w-0 flex-1 leading-snug"><span className="block font-bold">Allemand</span><span className="block text-sm text-slate-500">Chaque jour, du début vers le niveau A1.</span></span>
+          <span aria-hidden className="text-xl text-slate-400">›</span>
+        </Link>
+        <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
           {MATIERES.map(({ x, cours1 }, i) => {
             return (
               <li key={x.id} className={i > 3 ? "hidden md:block" : ""}>
@@ -152,48 +151,6 @@ export default function Dashboard() {
           ))}
         </ul>
       </section>
-
-      <div className="card">
-        <div className="flex items-baseline justify-between">
-          <h2 className="font-semibold">Formation 3 mois</h2>
-          <span className="text-sm text-slate-500">{c.total} séances</span>
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {[
-            { label: "Consultées", v: c.consulte, hint: "ouvertes au moins une fois" },
-            { label: "Comprises", v: c.compris, hint: "tu peux l'expliquer" },
-            { label: "Validées", v: c.valide, hint: "exercices réussis" },
-          ].map((x) => (
-            <div key={x.label}>
-              <div className="flex items-baseline justify-between text-sm">
-                <span className="font-medium">{x.label}</span>
-                <span className="text-slate-500">{x.v} / {c.total}</span>
-              </div>
-              <ProgressBar value={pct(x.v, c.total)} className="mt-2" />
-              <p className="mt-1 text-xs text-slate-500">{x.hint}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-slate-500">
-          Lire n&apos;est pas maîtriser : seule l&apos;étape « Validée » compte comme compétence acquise. Quiz passés : {quizzesDone} / 12.
-        </p>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {MONTHS.map((m) => {
-          const weeks = WEEKS.filter((w) => w.month === m.num);
-          const ids = weeks.flatMap((w) => w.days.map((dd) => `s${String(w.num).padStart(2, "0")}-j${dd.num}`));
-          const mc = counts(d, ids);
-          return (
-            <Link key={m.num} href={`/formation#mois-${m.num}`} className="card transition hover:border-indigo-300 dark:hover:border-indigo-500/50">
-              <p className="text-xs text-slate-500">Mois {m.num}</p>
-              <p className="font-semibold">{m.title}</p>
-              <ProgressBar value={pct(mc.valide, mc.total)} className="mt-3" />
-              <p className="mt-1 text-xs text-slate-500">{mc.valide} / {mc.total} validées</p>
-            </Link>
-          );
-        })}
-      </div>
 
       <NewsPreview />
     </div>

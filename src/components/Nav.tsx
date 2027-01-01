@@ -8,16 +8,17 @@ import { OnlineBadge } from "./OnlineBadge";
 
 const ITEMS: { href: string; label: string; short?: string; icon: IconName }[] = [
   { href: "/", label: "Accueil", icon: "accueil" },
+  { href: "/programme", label: "Mon programme", short: "Programme", icon: "formation" },
   { href: "/cours", label: "Cours interactifs", short: "Cours", icon: "cours" },
-  { href: "/formation", label: "Formation 3 mois", short: "Formation", icon: "formation" },
+  { href: "/formation", label: "Toutes les leçons", icon: "ressources" },
   { href: "/cursus", label: "Cursus 3 ans", short: "Cursus", icon: "cursus" },
   { href: "/carnet", label: "Carnet", icon: "carnet" },
-  { href: "/ressources", label: "Ressources", icon: "ressources" },
+  { href: "/ressources", label: "Liens utiles", icon: "ressources" },
   { href: "/actualites", label: "Actualités", icon: "actualites" },
   { href: "/parametres", label: "Paramètres", icon: "parametres" },
 ];
 
-const MOBILE = ["/", "/cours", "/formation", "/carnet", "/parametres"];
+const MOBILE = ["/", "/programme", "/cours", "/carnet", "/parametres"];
 
 function active(path: string, href: string) {
   return href === "/" ? path === "/" : path.startsWith(href);
